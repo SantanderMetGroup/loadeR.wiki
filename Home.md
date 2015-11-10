@@ -1,5 +1,5 @@
 # loadeR: An R package for climate data access and transformation
-
+***
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
 0. [Package Installation](https://github.com/SantanderMetGroup/loadeR/wiki/installation)
@@ -11,3 +11,4 @@ This wiki provides an up-to-date description of the package functionalities, wit
  1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OformatStationData.html)
  2. [Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OaccessingLoadingStationData.html)
  3. [Accessing and loading grid data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OaccessingGridData.html)
+***
