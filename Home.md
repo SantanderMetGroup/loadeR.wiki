@@ -10,5 +10,4 @@
  2. [Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OaccessingLoadingStationData.html)
  3. [Accessing and loading grid data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OaccessingGridData.html)
 3. Standard data transformation
- 1. [Subsetting](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/SDTsubsetting.html)
  2. [Regridding and interpolation](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/SDTregridding.html)
