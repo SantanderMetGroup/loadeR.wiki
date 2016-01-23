@@ -12,3 +12,4 @@
 3. Standard data transformation
  1. [Creating multi-grids](http://meteo.unican.es/work/loadeR/wiki/html/SDTmultifield.html)
  2. [Spatio-temporal data collocation (regridding and aggregation)](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
+ 3. [Subsetting](http://meteo.unican.es/work/loadeR/wiki/html/SDTsubsetting.html)
