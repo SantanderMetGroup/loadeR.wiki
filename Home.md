@@ -10,4 +10,5 @@
  2. [Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingLoadingStationData.html)
  3. [Accessing and loading grid data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingGridData.html)
 3. Standard data transformation
- 2. [Regridding and interpolation](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
+1. [Creating multi-grids]()
+ 2. [Spatio-temporal data collocation (regridding and aggregation)](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
