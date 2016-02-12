@@ -2,13 +2,28 @@
 
 The `loadeR` package relies on the powerful capabilities of the Unidata's [netCDF-Java libraries](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/documentation.htm). A slightly modified version of this open source software (v4.6-SNAPSHOT) is automatically linked when loading the package. This is done by the dependency package [loadeR.java](https://github.com/SantanderMetGroup/loadeR.java), that performs the internal operations to initialize the Java Virtual Machine and the netCDF-Java API. Thus, the connection between R and Java must be fully operative in your system before being able to use this software.
 
+# The easy way:
+
+In principle, if your system has java installed (a version >= 1.7x is required), the following command should perform the whole installation without problems (requires the R package `devtools`):
+
+```r
+devtools::install_github(c("SantanderMetGroup/loadeR.java", "SantanderMetGroup/loadeR"))
+```
+
 Because an adequate configuration of R and Java can be troublesome in many cases, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go.
 
-## Installing the `rJava` package
+## Problems installing the `rJava` package
 
 `​rJava` is a R package providing a low-level interface to Java from R. If Java is installed and adequately configured in your computer, the `rJava` package will be automatically downloaded if not present when installing the `loadeR ` package, as any other package dependency. However, in some cases during the installation an error message of this type may appear:
 
 `ERROR: configuration failed for package ‘rJava’`
+
+This type of error most often appears when R does not find Java support in your system. In other words, R can't figure out where java is located in your system. In this case, configure variable JAVA_HOME can be set to point to a specific JRE/JDK, on the configure command line or in the environment (this is detailed in the [R documentation](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Java-support). 
+
+Principal amongst these settings are some library paths to the Java libraries and JVM, which are stored in environment variable R_JAVA_LD_LIBRARY_PATH in file R_HOME/etc/ldpaths (or a sub-architecture-specific version). For instance, a typical setting for ‘x86_64’ Linux is
+
+JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.51-4.b16.fc21.x86_64/jre
+R_JAVA_LD_LIBRARY_PATH=${JAVA_HOME}/lib/amd64/server
 
 
 
