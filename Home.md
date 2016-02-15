@@ -9,6 +9,8 @@
  1. [Standard (ASCII) format for station data](http://meteo.unican.es/work/loadeR/wiki/html/OformatStationData.html)
  2. [Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingLoadingStationData.html)
  3. [Accessing and loading grid data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingGridData.html)
-3. Standard data transformation
- 1. [Creating multi-grids](http://meteo.unican.es/work/loadeR/wiki/html/SDTmultifield.html)
- 2. [Spatio-temporal data collocation (regridding and aggregation)](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
+3. Standard data manipulation
+ 1. [Homogeneization](http://meteo.unican.es/work/loadeR/wiki/html/SDThomogeneization.html)
+ 2. [Creating multi-grids](http://meteo.unican.es/work/loadeR/wiki/html/SDTmultifield.html)
+ 3. [Spatio-temporal subsetting](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
+ 4. [Regridding and temporal aggregation (data collocation)](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
