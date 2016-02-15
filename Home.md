@@ -12,5 +12,5 @@
 3. Standard data manipulation
  1. [Homogeneization](http://meteo.unican.es/work/loadeR/wiki/html/SDThomogeneization.html)
  2. [Creating multi-grids](http://meteo.unican.es/work/loadeR/wiki/html/SDTmultifield.html)
- 3. [Spatio-temporal subsetting](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
+ 3. [Spatio-temporal subsetting](http://meteo.unican.es/work/loadeR/wiki/html/SDTsubsetting.html)
  4. [Regridding and temporal aggregation (data collocation)](http://meteo.unican.es/work/loadeR/wiki/html/SDTregridding.html)
