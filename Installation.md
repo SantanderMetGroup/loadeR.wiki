@@ -36,20 +36,44 @@ From R, it is possible to check the JAVA_HOME path by typing:
 ```{r}
 Sys.getenv("JAVA_HOME")
 ```
-
 Similarly, we can manually set it as follows (for instance a typical windows path):
 
 ```{r}
-Sys.setenv(JAVA_HOME="C:\\Program Files (x86)\\Java\jdk1.7.0\\jre")
+Sys.setenv(JAVA_HOME = "C:\\Program Files (x86)\\Java\jdk1.7.0\\jre")
 ```
 
 or remove the current JAVA_HOME:
 
 ```{r}
-Sys.setenv(JAVA_HOME="")
+Sys.setenv(JAVA_HOME = "")
 ```
 
-After this,m it is necessary to run `R CMD javareconf` from a terminal to update the settings.
+After this, it is necessary to run `R CMD javareconf` from a terminal to update the settings.
 
+### Linux Systems
 
-* Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon (`~$ R` or `~$ /Applications/RStudio.app/Contents/MacOS/RStudio`). Some links with further information follow: [java and OS X](​http://stackoverflow.com/questions/26948777/how-can-i-make-java-use-the-newer-version-of-java-on-osx), [rJava and OS X](https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X).
+A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r)
+
+Help on `rJava` package installation is given [here](http://stackoverflow.com/questions/2170043/r-apt-get-install-r-cran-foo-vs-install-packagesfoo/2170103#2170103)
+
+### MacOSX
+
+* Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
+
+`~$ R`
+
+ or 
+
+`~$ /Applications/RStudio.app/Contents/MacOS/RStudio`
+
+Some links with further information follow: 
+
+* java and OS X: ​http://stackoverflow.com/questions/26948777/how-can-i-make-java-use-the-newer-version-of-java-on-osx
+* rJava and OS X: https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
+* java and Rstudio: https://support.rstudio.com/hc/en-us/community/posts/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
+
+### Windows
+
+## Java version
+
+As indicated before, the `loadeR` package will have limited functionality (and eventually will raise errors) when using obsolete versions of java (v < 1.7x). In order to detect possible problems in advance, a message with the autodetected java version by R will be given on `loadeR` start. Old versions will raise a warning.
