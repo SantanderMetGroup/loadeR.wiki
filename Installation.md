@@ -56,6 +56,10 @@ A useful thread for Debian and similar distributions (Ubuntu...) related to the 
 
 Help on `rJava` package installation is given [here](http://stackoverflow.com/questions/2170043/r-apt-get-install-r-cran-foo-vs-install-packagesfoo/2170103#2170103)
 
+As a general rule, it is highly recommended to install `rJava` from the terminal, for instance using apt-get install or similar (instructions for different Linux distributions can be seen in [this link](https://cran.r-project.org/bin/linux/)):
+
+`~$ sudo apt-get install r-cran-rjava` 
+
 ### MacOSX
 
 * Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
@@ -73,6 +77,13 @@ Some links with further information follow:
 * java and Rstudio: https://support.rstudio.com/hc/en-us/community/posts/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 
 ### Windows
+
+As windows is by default installed for both 32 and 64 bit architectures, conflicts are usual. In order to adequately configure R and Java in Windows, the next steps should be followed:
+
+1. As both directories, `C:/Program Files` and `C:/Program Files (x86)` exist, it may happen that R is looking for Java in one of them that does not hold the Java directory  with a suitable Java version (see above). Then, it should match the R version we are running.
+2. R (and RStudio if used) must work in the same architecture that the Java version. In RStudio, it is possible to set the R version in the Menu Tools --> Global options --> General
+3. The right `rJava` version matching the selected architecture should be installed. This can be checked by inspecting the existence of the directory x64 or i386 within the rJava folder created when installing the package, typically in something like `C:\Users\user\Documents\R\win-library\3.2\rJava`.
+
 
 ## Java version
 
