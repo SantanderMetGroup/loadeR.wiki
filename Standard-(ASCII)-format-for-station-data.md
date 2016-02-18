@@ -19,7 +19,7 @@ ___NOTE___: To see examples of available station data go to section [3.2. Access
 
 Station data is stored as a collection of csv files strictly following this structure:
 
-#stations.txt
+###stations.txt
 
 This file contains the information regarding the weather stations. The first three columns are the minimum information required for defining an station dataset, so these are compulsory. The remaining data (altitude and source) are an example of optional metadata than can be additionally included in the dataset. The datasets can have as many metadata as one may want, but columns `station_id`, `longitude` and `latitude` are compulsory, and their names must match exactly the ones shown in this example. 
 
@@ -36,7 +36,7 @@ head(read.table("mydirectory/VALUE_ECA_86_v2/stations.txt", header = T))
 ```
 
 
-#variables.txt
+###variables.txt
 This file contains the information regarding the variables contained in the dataset, including their identification (`variable`), description (`name`), units of measure (`unit`), the code used to identify missing data (`missing_code`) and other info that can be optionally included (e.g. `type`).
 
 ```r
@@ -50,7 +50,7 @@ head(read.table("mydirectory/VALUE_ECA_86_v2/variables.txt", header = T))
 
 ```
 
-#Data files
+###Data files
 Variables are stored separately in text files named as indicated by the **variable** field in the **variables.txt** file. The first column of the file represents the observation date dates, following the format *YYYYMMDD*. More exceptionally in downscaling applications, time records for subdaily data can be indicated using the format *YYYYMMDDHH*. The remaining columns (2 to n) correspond to the observed series at each station, following the order of the **stations.txt** file.
 This is a (truncated) example file for the minimum daily temperature data of this dataset:
 
