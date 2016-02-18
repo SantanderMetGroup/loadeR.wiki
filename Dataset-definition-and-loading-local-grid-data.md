@@ -123,7 +123,7 @@ plotMeanField(pr)
 ![Image](http://meteo.unican.es/work/loadeR/wiki/figs/ModelData1.png?raw=true)
 
 
-# Loading from a dataset (.ncml)
+### Loading from a dataset (.ncml)
 
 Imagine that we want to load several variables, or that the NetCDF files in the directory are of the same variable but for different time periods and we want to load a large period. In those cases, we would need to repeat the procedure above several times pointing to different files and, in addition, a posterior aggregation of the data would be also necessary. This could be avoided creating virtual datasets, which aggregates files and/or variables, by means of a NcML file. We can create the NcML file with function `makeAggregatedDataset`, that can handle automatically all these situations.
 
@@ -163,7 +163,7 @@ system("cat mydirectory/Iberia_NCEP/Iberia_NCEP.ncml")
 
 The new dataset has been created in the destination given by the `ncml.file` argument. Now, it is possible to work with this file as in the previous case (make an inventory, load a variable, etc) when we consider a unique NetCDF file.
 
-## Obtaining an overview of the dataset
+#### Obtaining an overview of the dataset
 
 We can obtain the inventory of all the data in our local directoy if we specify the path to the NcML file in function `dataInventory`. 
 
@@ -225,7 +225,7 @@ str(di$T)
 
 So T is air temperature, and has four vertical levels (500, 700, 850 and 1000 hPa).
 
-## Loading a **grid**
+#### Loading a **grid**
 
 Within `loadeR`, a **grid** is defined as a single variable within a defined spatio-temporal domain. In the following example we will load air temperature (`T`) at 1000 hPa level (`var = "T@1000"`) for a selected rectangular domain centered on the Iberian Peninsula (`lonLim = c(-12, 5)` and `LatLim= c(35,45)`), considering summer (`season= 6:8`) for the period 1981-2000 (`years = 1981:2000`). Note that the "@" symbol is used in order to specify a particular vertical level, when levels exist. A field can only contain one vertical level. Several levels would be handled using a *multifield*, as we shall explain in the next section.
 
