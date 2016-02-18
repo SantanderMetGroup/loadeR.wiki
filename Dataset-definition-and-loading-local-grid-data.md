@@ -4,60 +4,60 @@ In many occasions, climate data (reanalysis, GCM, gridded observations) are stor
 
 In the following, an example dataset will be illustrated. This dataset comes from the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html) encompassing the period 1961-2010 for the Iberian Peninsula domain and is available in a tar.gz file that can be downloaded and stored in a local directory as follows:
 
-``<r>
+```r
 download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz", 
               destfile = "mydirectory/Iberia_NCEP.tar.gz")
 # Extract files from the tar.gz file
 untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
 
-``
+```
 
-``r
+```r
 dir <- "mydirectory/NCEP_Iberia"
-``
+```
 
 
 This new directory contains 6 NetCDF files, each corresponding to a different variable: 
 
-``r
+```r
 list.files (dir, pattern = "\\.nc$")
-``
+```
 
 Before opening and loading the data, it is advisable to get an overview of the variables stored, time and spatial extent, units etc. This is done by the `dataInventory` function, which receives as argument the path to the file containing the data (this can be either a NetCDF or a NcML file) and returns a list defining the name, temporal and spatial ranges, and the main attributes of each variable. Each field of the list corresponds to a variable.
 
-``r
+```r
 di <- dataInventory("mydirectory/NCEP_Iberia/NCEP_pr.nc")
 str(di)
-``
+```
 
 
 In this case, the file contains only a variable (Total Precipitation) which name in the file is `pr` that corresponds to the value used for the `var` argument to load the data. In the next example we load the precipitation for the full period and domain:
 
-``r
+```r
 pr <- loadGridData(dataset = "mydirectory/NCEP_Iberia/NCEP_pr.nc", var = "pr")
-``
+```
 
 
 
 The element `Data` of the list is a N-dimensional array, where N is the number of dimensions depending on the type of request (3 in this case) with the dimension names stored as an attribute named "dimensions". The dimensions are always arranged in their canonical order, this is: time > lat > lon. The function returns also all the necessary information for the identification of the variable and its temporal and spatial definition:
 
-``r
+```r
 str(pr)
-``
+```
 
 We can apply an aggregation function to obtain daily (`aggr.d`) or monthly (`aggr.m`) data (a "NOTE" is returned with the aggregation details) from the original data:
 
-``r
+```r
 monthlyPr <- loadGridData(dataset = "/oceano/gmeteo/WORK/WWW/loadeR/data/Iberia_NCEP/NCEP_pr.nc", 
                    var = "pr",
                    aggr.m = "sum")
-``
+```
 
 Some drawing functionalities have been included in `loadeR`. For example, a first analysis of the data could be to explore the mean field for a defined period and region. This typical plotting operation has been included as a function called `plotMeanField` in `loadeR` and can be directly obtained using:
 
-``r
+```r
 plotMeanField(pr)
-``
+```
 
 # Loading from a dataset (.ncml)
 
@@ -65,10 +65,10 @@ Imagine that we want to load several variables, or that the NetCDF files in the 
 
 In order to aggregate the NetCDF files to form a unique dataset (NcML), we can just type:
 
-``r
+```r
 makeAggregatedDataset(source.dir = dir, ncml.file = "mydirectory/NCEP_Iberia/Iberia_NCEP.ncml", verbose = TRUE)
-``
-``r
+```
+```r
 ## [2015-10-22 13:08:07] Creating dataset from 6 files
 ## [2015-10-22 13:08:07] Scanning file 1 out of 6
 ## [2015-10-22 13:08:07] Scanning file 2 out of 6
@@ -78,14 +78,14 @@ makeAggregatedDataset(source.dir = dir, ncml.file = "mydirectory/NCEP_Iberia/Ibe
 ## [2015-10-22 13:08:07] Scanning file 6 out of 6
 ## [2015-10-22 13:08:07] NcML file "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml" created from 6 files corresponding to 6 variables
 ## Use 'dataInventory' to obtain a description of the dataset
-``
+```
 
 This is how this ***NcML*** looks:
 
-``r
+```r
 system("cat mydirectory/Iberia_NCEP/Iberia_NCEP.ncml")
-``
-``r
+```
+```r
 ## <?xml version="1.0" encoding="UTF-8"?>
 ## <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
 ##   <aggregation type="union">
@@ -97,7 +97,7 @@ system("cat mydirectory/Iberia_NCEP/Iberia_NCEP.ncml")
 ## 	   <netcdf location="mydirectory/Iberia_NCEP/NCEP_Z.nc" ncoords="18262"/>
 ## 	</aggregation>
 ## </netcdf>
-``
+```
 
 The new dataset has been created in the destination given by the `ncml.file` argument. Now, it is possible to work with this file as in the previous case (make an inventory, load a variable, etc) when we consider a unique NetCDF file.
 
@@ -106,26 +106,26 @@ The new dataset has been created in the destination given by the `ncml.file` arg
 We can obtain the inventory of all the data in our local directoy if we specify the path to the NcML file in function `dataInventory`. 
 
 
-``r
+```r
 # First, the path to the ncml file is defined:
 ncep.local <- "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
-``
+```
 
-``r
+```r
 di <- dataInventory(ncep.local)
-``
+```
 
 The inventory returns a list named of length *n*, being *n* the number of variables stored in the dataset, being the names the label in the file of each variable:
 
-``r
+```r
 names(di)
-``
+```
 
 For each variable in the dataset (e.g., T), the following information is given:
 
-``r
+```r
 str(di$T)
-``
+```
 
 So T is air temperature, and has four vertical levels (500, 700, 850 and 1000 hPa).
 
@@ -133,7 +133,7 @@ So T is air temperature, and has four vertical levels (500, 700, 850 and 1000 hP
 
 Within `loadeR`, a **grid** is defined as a single variable within a defined spatio-temporal domain. In the following example we will load air temperature (`T`) at 1000 hPa level (`var = "T@1000"`) for a selected rectangular domain centered on the Iberian Peninsula (`lonLim = c(-12, 5)` and `LatLim= c(35,45)`), considering summer (`season= 6:8`) for the period 1981-2000 (`years = 1981:2000`). Note that the "@" symbol is used in order to specify a particular vertical level, when levels exist. A field can only contain one vertical level. Several levels would be handled using a *multifield*, as we shall explain in the next section.
 
-``r
+```r
 T1000 <- loadGridData(dataset = ncep.local, 
                               var = "T@1000", 
                               lonLim = c(-12, 5), 
@@ -141,21 +141,21 @@ T1000 <- loadGridData(dataset = ncep.local,
                               season= 6:8, 
                               years = 1981:2000)
 
-``
+```
 
 
 Note that, in this case, the vertical dimension is dropped as it is of length one (1000 hPa), so the returned array is 3-dimensional:
 
-``r
+```r
 str(T1000)
-``
+```
 
 ***
 
 [<-- Home page of the Wiki](https://github.com/SantanderMetGroup/loadeR/wiki)
 
 
-``r
+```r
 print(sessionInfo())
-``
+```
 
