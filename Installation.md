@@ -1,8 +1,8 @@
-# Introduction
+### Introduction
 
 The `loadeR` package relies on the powerful capabilities of the Unidata's [netCDF-Java libraries](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/documentation.htm). A slightly modified version of this open source software (v4.6-SNAPSHOT) is automatically linked when loading the package. This is done by the dependency package [loadeR.java](https://github.com/SantanderMetGroup/loadeR.java), that performs the internal operations to initialize the Java Virtual Machine and the netCDF-Java API. The connection between R and Java is established through the [rJava package](https://cran.r-project.org/web/packages/rJava/index.html), providing a low-level interface to Java from R. Thus, this package is a dependency of `loadeR` that may cause some problems during the installation process (see below).
 
-# Installation
+### Installation
 
 In principle, if your system has java installed (a version >= 1.7x is required), the following command should perform the whole installation without problems (requires the R package `devtools`):
 
@@ -12,9 +12,9 @@ devtools::install_github(c("SantanderMetGroup/loadeR.java", "SantanderMetGroup/l
 
 Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go.
 
-# Installation problems
+### Installation problems
 
-## Problems installing the `rJava` dependency
+#### Problems installing the `rJava` dependency
 
 If Java is installed and adequately configured in your computer, the `rJava` package will be automatically downloaded if not present when installing the `loadeR ` package, as any other package dependency. However, in some cases during the installation an error message of this type may appear:
 
@@ -50,7 +50,7 @@ Sys.setenv(JAVA_HOME = "")
 
 After this, it is necessary to run `R CMD javareconf` from a terminal to update the settings (this requires superuser privileges in Linux, or alternatively running `~$ R CMD javareconf -e`).
 
-### Linux Systems
+##### Linux Systems
 
 A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r)
 
@@ -60,7 +60,7 @@ As a general rule, it is highly recommended to install `rJava` from the terminal
 
 `~$ sudo apt-get install r-cran-rjava` 
 
-### MacOSX
+##### MacOSX
 
 * Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
 
@@ -76,7 +76,7 @@ Some links with further information follow:
 * rJava and OS X: https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 * java and Rstudio: https://support.rstudio.com/hc/en-us/community/posts/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 
-### Windows
+##### Windows
 
 As windows is by default installed for both 32 and 64 bit architectures, conflicts are usual. In order to adequately configure R and Java in Windows, the next steps should be followed:
 
@@ -85,6 +85,6 @@ As windows is by default installed for both 32 and 64 bit architectures, conflic
 3. The right `rJava` version matching the selected architecture should be installed. This can be checked by inspecting the existence of the directory x64 or i386 within the rJava folder created when installing the package, typically in something like `C:\Users\user\Documents\R\win-library\3.2\rJava`.
 
 
-## Java version
+#### Java version
 
 As indicated before, the `loadeR` package will have limited functionality (and eventually will raise errors) when using obsolete versions of java (v < 1.7x). In order to detect possible problems in advance, a message with the autodetected java version by R will be given on `loadeR` start. Old versions will raise a warning.
