@@ -1,4 +1,4 @@
-# loadeR: An R package for climate data access and manipulation
+## loadeR: An R package for climate data access and manipulation
 
 1. [Package Installation (and known problems)](https://github.com/SantanderMetGroup/loadeR/wiki/Installation)
 2. [Model Data (reanalysis and climate projections)](https://github.com/SantanderMetGroup/loadeR/wiki/Model Data (reanalysis and climate projections))
