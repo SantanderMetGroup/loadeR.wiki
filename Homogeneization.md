@@ -16,7 +16,7 @@ untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
 ncep.local <- "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
 ```
 
-#Direct data loading 
+###Direct data loading 
 
 Before data loading, we do the inventory of the NcML file to identify the desired variable.
 ```r
@@ -71,7 +71,7 @@ pr <- loadGridData(ncep.local,
 ```
 
 
-#Data loading with the dictionary file (homogeneization)
+###Data loading with the dictionary file (homogeneization)
 
 The dictionary file is the tool used in loadeR for variable homogeneization. It gives the nomenclature between the standard naming convention of the vocabulary and the dataset naming. In this worked example, the dictionary file can be accessed at the location where the tar.gz file has been extracted (NCEP_Iberia.dic).
 
@@ -92,7 +92,7 @@ read.table(dictionary, header = TRUE, sep = ",")
 ## 6         tp         pr       24h                0               24      sum    0.00 1000.0000000       0
 ```
 
-##Variable name
+####Variable name
 
 When loading data with function `loadGridData`, the particular variables of each dataset are translated -and transformed if necessary- into the common vocabulary by means of a dictionary if the argument `dictionary = TRUE` is specifyed, the function will perform all the necessary transformations to return the standard variables, as defined in the vocabulary. Thus, by means of the dictionary we do not need to care about specific variable names into different datasets.
 
@@ -154,7 +154,7 @@ pr3 <- loadGridData(ncep.local, var = "tp", dictionary = FALSE)
 ## Check 'dataInventory' output and/or dictionary 'identifier'.
 ```
 
-##Variable units
+####Variable units
 
 Another useful operation maid by means of the dictionary is the unit transformation. Since the standard units for "tp" are milimeters, in this examlpe, the dictionary also transforms meters into milimeters. This is done by the scaling factor that is set in the dictionary file (in this case 1000). We realize about the transformation comparing the structures of the objects created above: pr (without dictionary) and pr2 (with dictionary).
 
