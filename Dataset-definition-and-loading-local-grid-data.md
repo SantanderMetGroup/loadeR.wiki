@@ -120,8 +120,7 @@ Some drawing functionalities have been included in `loadeR`. For example, a firs
 plotMeanField(pr)
 ```
 
-![GitHub Logo](/images/logo.png)
-Format: ![Alt Text](https://github.com/SantanderMetGroup/loadeR/wiki/figs/ModelData_1.pdf)
+![](https://github.com/SantanderMetGroup/loadeR/wiki/figs/ModelData_1.png)
 
 
 # Loading from a dataset (.ncml)
