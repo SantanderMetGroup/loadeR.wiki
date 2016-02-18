@@ -1,5 +1,5 @@
 
-#Regridding and interpolation
+###Regridding and interpolation
 
 Function `interpData` in loadeR performs interpolation of a gridded or points dataset into a new user-defined spatial pattern using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP reanalysis dataset and point (station) data from the VALUE ECA\&D observational dataset.
 
@@ -69,7 +69,7 @@ world(add=TRUE)
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation8.png)
 
 
-##From grid to grid
+####From grid to grid
 
 
 ```r
@@ -151,7 +151,7 @@ plotMeanField(t1000.djf.new)
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation11.png)
 
 
-##From grid to points
+####From grid to points
 
 ```r
 
@@ -174,7 +174,7 @@ world(add=TRUE)
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation12.png)
 
 
-##From points to grid
+####From points to grid
 
 
 ```r
@@ -190,7 +190,7 @@ plotMeanField(t1000.djf.new)
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation13.png)
 
 
-#Time aggregation
+###Time aggregation
 
 
 Function `timeAggregation` in loadeR performs data transformation to the desired time scale ("daily", "monthly" or "annual") by specifiyng an aggregation function. In this example, daily precipitation data is loaded and the annual accumulated precipitation (sum of the daily precipitation) is obtained. 
