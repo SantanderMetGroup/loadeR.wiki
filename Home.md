@@ -1,7 +1,7 @@
 # loadeR: An R package for climate data access and manipulation
 
 1. [Package Installation (and known problems)](https://github.com/SantanderMetGroup/loadeR/wiki/Installation)
-2. [Model Data (reanalysis and climate projections)](https://github.com/SantanderMetGroup/loadeR/wiki/Model-Data)
+2. [Model Data (reanalysis and climate projections)](https://github.com/SantanderMetGroup/loadeR/wiki/Model)
  1. [Dataset definition and loading local grid data](http://meteo.unican.es/work/loadeR/wiki/html/MDdatasetDefinition.html)
  2. [Loading remote grid data](http://meteo.unican.es/work/loadeR/wiki/html/MDaccessingGridData.html)
  3. [Loading data from the User Data Gateway (UDG)](http://meteo.unican.es/work/loadeR/wiki/html/MDloadingFromUDG.html)
