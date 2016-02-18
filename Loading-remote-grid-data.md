@@ -1,7 +1,7 @@
 
 Datasets provided through an [OPeNDAP](http://www.opendap.org/) (remote data access protocols) service, can be remotely accessed and loaded. Here, we illustrate an example for the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html) data, that is available trough the [NOAA thredds data server](http://www.esrl.noaa.gov/psd/thredds/catalog/Datasets/catalog.html).
 
-# Loading from a single file
+### Loading from a single file
 
 We can load the data in a NetCDF file pointing to the corresponding URL, that can be found in the data server, [for instance:](http://www.esrl.noaa.gov/psd/thredds/dodsC/Datasets/ncep.reanalysis/surface/air.sig995.1948.nc.html)
 
@@ -22,7 +22,7 @@ air <- loadGridData("http://www.esrl.noaa.gov/psd/thredds/dodsC/Datasets/ncep.re
 ```
 
 
-# Loading from a dataset (.ncml)
+### Loading from a dataset (.ncml)
 
 In the previous section of the wiki ([sec. 2.1. Dataset definition and loading local grid data](http://meteo.unican.es/work/loadeR/wiki/html/MDaccessingGridData.html)) we provide a subset of the NCEP/NCAR Reanalysis 1 data together with the corresponding **NcML** file, which points to the local directory where the gridded data is stored in the form of **NetCDF** files. However, datasets provided through an OPeNDAP service, can be remotely accessed and loaded with the corresponding **NcML** file, avoiding to store heavy and unnecessary data locally. When available, the remote path to the **NcML** file is specified for loading. Otherwise, remote data can be accessed with a **NcML** that is stored locally. This is the case of the NCEP remote dataset, therefore, we provide the needed **ncml** file, that is available for download:
 
@@ -132,9 +132,9 @@ tx <- loadGridData(dataset = ncep.remote,
 ```
 
 
-# Other available remote model-datasets
+### Other available remote model-datasets
 
-## The User Data Gateway
+#### The User Data Gateway
 
 In addition to the load options described above, the NCEP/NCAR Reanalysis 1 data (and other datasets) can be also accessed and loaded remotely through the **User Data Gateway (UDG)**, which is the one stop shop for climate data access maintained by the [Santander MetGroup](http://www.meteo.unican.es), providing an easy an homogeneus way to load data from different datasets. Go to section [2.3. Loading data from the User Data Gateway (UDG)](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/MDloadingFromUDG.html) for more information of the available datasets and a worked example.
 
