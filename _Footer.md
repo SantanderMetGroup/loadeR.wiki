@@ -1,1 +1,1 @@
-loadeR - [Santander MetGroup (Univ. Cantabria - CSIC)](http://www.meteo.unican.es)
+![](http://meteo.unican.es/work/loadeR/wiki/figs/logo.png)  loadeR - [Santander MetGroup (Univ. Cantabria - CSIC)](http://www.meteo.unican.es)
