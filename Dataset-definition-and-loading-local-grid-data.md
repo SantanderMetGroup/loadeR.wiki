@@ -148,6 +148,28 @@ Note that, in this case, the vertical dimension is dropped as it is of length on
 
 ```r
 str(T1000)
+
+## List of 4
+##  $ Variable:List of 2
+##   ..$ varName: chr "T"
+##   ..$ level  : num 1000
+##   ..- attr(*, "use_dictionary")= logi FALSE
+##   ..- attr(*, "description")= chr "Temperature"
+##   ..- attr(*, "units")= chr "K"
+##   ..- attr(*, "longname")= chr "T"
+##   ..- attr(*, "daily_agg_cellfun")= chr "none"
+##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
+##   ..- attr(*, "verification_time")= chr "none"
+##  $ Data    : num [1:1840, 1:5, 1:8] 289 288 289 289 289 ...
+##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
+##  $ xyCoords:List of 2
+##   ..$ x: num [1:8] -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:5] 35 37.5 40 42.5 45
+##   ..- attr(*, "projection")= chr "LatLonProjection"
+##  $ Dates   :List of 2
+##   ..$ start: chr [1:1840] "1981-06-01 00:00:00 GMT" "1981-06-02 00:00:00 GMT" "1981-06-03 00:00:00 GMT" "1981-06-04 00:00:00 GMT" ...
+##   ..$ end  : chr [1:1840] "1981-06-01 00:00:00 GMT" "1981-06-02 00:00:00 GMT" "1981-06-03 00:00:00 GMT" "1981-06-04 00:00:00 GMT" ...
+##  - attr(*, "dataset")= chr "/oceano/gmeteo/WORK/WWW/loadeR/data/Iberia_NCEP/Iberia_NCEP.ncml"
 ```
 
 ***
