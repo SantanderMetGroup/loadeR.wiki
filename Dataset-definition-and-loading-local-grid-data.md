@@ -1,4 +1,4 @@
-## Loading from a single file
+### Loading from a single file
 
 In many occasions, climate data (reanalysis, GCM, gridded observations) are stored as collections of NetCDF files living in a directory with or without subdirectories. This may contain just one file per variable (as in this example), or more complex configurations such as several files per variable, partitioned by time periods, or one subdirectory per variable.
 
