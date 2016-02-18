@@ -4,7 +4,7 @@ In many occasions, climate data (reanalysis, GCM, gridded observations) are stor
 
 In the following, an example dataset will be illustrated. This dataset comes from the [NCEP/NCAR Reanalysis 1](http://www.esrl.noaa.gov/psd/data/gridded/data.ncep.reanalysis.html) encompassing the period 1961-2010 for the Iberian Peninsula domain and is available in a tar.gz file that can be downloaded and stored in a local directory as follows:
 
-``r
+``<r>
 download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz", 
               destfile = "mydirectory/Iberia_NCEP.tar.gz")
 # Extract files from the tar.gz file
