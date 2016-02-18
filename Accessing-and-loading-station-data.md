@@ -1,7 +1,7 @@
  
 
 
-# Obtaining a quick overview of the dataset
+### Obtaining a quick overview of the dataset
 
 The `loadeR` package contains the function `dataInventory` for a quick overview of the data contained in the dataset. In the case of stations data, the main argument to be provided is the path to the directory where the dataset (`stations.txt`, `variables.txt` and associated data) are stored (see section [3.1. Standard (ASCII) format for station data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OformatStationData.html) of the Wiki for details on station data format).
 
@@ -252,11 +252,11 @@ stationInfo(value)
 ## 86  ECA&D
 ```
 
-# Loading station data
+### Loading station data
 
 The function `loadStationData` is the interface to acces observational datasets. There are several ways in which observations data can be queried. The most common cases are next presented.
 
-## Loading station data from station codes
+#### Loading station data from station codes
 
 Given the station codes provided by the inventory, it is possible to retrieve a time series for a selected station or several time series for several stations directly by the identification codes. This will load summer temperature data (JJA) for the period 1981-2000 for two stations: San Sebastian-Igueldo and Madrid-Barajas:
 
@@ -293,7 +293,7 @@ str(example1)
 
 ```
 
-## Loading station data from geographical coordinates
+#### Loading station data from geographical coordinates
 
 Alternatively, we can choose a location by its coordinates. From the `stationInfo` output, we know the geographical coordinates of the San Sebastian-Igueldo (-2.03920, 43.3075). We can introduce these coordinates in the `lonLim` and `latLim` arguments. Note that it is not necessary to specify all the decimals, as the function will take care of finding the closest station to the given coordinate:
 
@@ -331,7 +331,7 @@ str(example2)
 ##   ..$ source    : chr "ECA&D"
 ```
 
-## Loading station data within a given geographical bounding box
+#### Loading station data within a given geographical bounding box
 
 A particular case of selection by coordinates is when all data within a given bounding box is desired. In this case, the `lonLim` and `latLim` arguments are filled with a vector of length two, defining the corners of the bounding box. For instance, running the next example, MARSEILLE-MARIGNANE, CAGLIARI, NAVACERRADA, SAN-SEBASTIAN-IGUELDO, etc. are loaded.
 
@@ -369,7 +369,7 @@ str(example3)
 ```
 
 
-## Loading all stations
+#### Loading all stations
 
 By default, the arguments defining the spatial domain of the query (`lonLim` and `latLim` or `stationID`) are NULL. If none of them is indicated, the function will load all available stations for the time domain selected:
 
@@ -407,7 +407,7 @@ str(example4)
 
 The same behaviour can be expected with the time definition of the query. For instance, when `season` and/or `years` are left to their default value NULL, all months and/or years within the dataset will be returned.
 
-# Plotting example
+### Plotting example
 
 The next example plots the time series retrieved in the [example 1](https://github.com/SantanderMetGroup/loadeR/wiki/Accessing-Station-Data#loading-station-data-from-station-codes). Note that time is defined by lower and upper time bounds, rather than one single verification date:
 
@@ -422,9 +422,9 @@ title("Tmax - JJA (1981-2000)")
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2.png)
 
-#Examples of available station datasets
+###Examples of available station datasets
 
-##GSN 
+####GSN 
 
 The GSN dataset contains data for a ***World*** station network. A subset of the stations with at least the 75% of the data in the period 1979-2012 (374 stations), can be downloaded as follows:
 
@@ -461,7 +461,7 @@ world(add=TRUE)
 ___NOTE: The unit for temeparture variables in this dataset is 0.1 ºC. Characteristics of the variables in station data can be checked opening the *Variables.txt* file (see section [3.1. Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html))
 
 
-##VALUE
+####VALUE
 
 The VALUE ECA&D dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
 
