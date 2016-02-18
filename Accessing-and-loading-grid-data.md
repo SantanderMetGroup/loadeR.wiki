@@ -10,7 +10,7 @@ download.file("http://meteo.unican.es/work/loadeR/data/OpeNDAP_EOBS/Grid_0.25deg
 ```
 
 
-#Obtaining an overview of the dataset
+###Obtaining an overview of the dataset
 
 Before opening and loading the data, it is advisable to get an overview of the variables stored, time and spatial extent, units etc. This is done by the `dataInventory` function  (see also section [2.2. Loading remote grid data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/MDaccessingGridData.html)), which receives as argument the path to the file storing the data (this can be either a NetCDF file or a NcML).
 
@@ -54,7 +54,7 @@ str(di$tas)
 ##   .. ..$ Values: num [1:464] -40.4 -40.1 -39.9 -39.6 -39.4 ...
 ```
 
-#Loading Gridded data
+###Loading Gridded data
 
 In the following example we will load temperature for a selected rectangular domain centered on the Iberian Peninsula, considering summer (JJA) for the period 1981-2000. A single variable within a defined spatio-temporal domain is what we call a **field**. The particular variables of each dataset are translated -and transformed if necessary- into the common vocabulary by means of a dictionary, therefore the standard names included in the vocabulary should be used at this point.
 
@@ -132,15 +132,15 @@ plotMeanField(example1.grid)
 ```
 
 
-#Examples of available gridded obserbations
-##E-OBS
+###Examples of available gridded obserbations
+####E-OBS
 
 The E-OBS dataset ([Haylock et al., 2008](http://eca.knmi.nl/download/ensembles/Haylock_et_al_2008.pdf) and [van den Besselaar et al., 2011](http://www.agu.org/pubs/crossref/2011/2010JD015468.shtml)), developed within the EU-funded project [ENSEMBLES](http://eca.knmi.nl/download/ensembles/ensembles.php), is the current reference daily gridded dataset for Europe. It is defined on two resolutions both in rotated (0.22º and 0.44º) and regular (0.25º and 0.50º) grids. In this example the last version ([v12](http://eca.knmi.nl/download/ensembles/ensembles.php)) of the high-resolution regular grid has been used.
 
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations6.png)
 
 
-##WFDEI: WATCH-Forcing-Data-ERA-Interim
+####WFDEI: WATCH-Forcing-Data-ERA-Interim
 
 [WFDEI](http://www.eu-watch.org/data_availability) consists in 3-hourly and daily meteorological variables for the global land surface ([Weedon et al., 2011](http://journals.ametsoc.org/doi/abs/10.1175/2011JHM1369.1)).  It is a meteorological forcing dataset covering the period 1979 – 2012 produced using the methodology developed in the EU-funded project [WATCH](http://www.eu-watch.org/) applied to ERA-Interim data. Is is available through the  ** User Data Gateway (UDG)** (see section [2.3. Loading data from the User Data Gateway](http://meteo.unican.es/work/loadeR/wiki/html/MDloadingFromUDG.html)).
 
@@ -167,7 +167,7 @@ plotMeanField(w)
 
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations7.png)
 
-##Spain_02
+####Spain_02
 
 [Spain02](http://meteo.unican.es/en/datasets/spain02) is a series of high-resolution daily precipitation and (maximum and minimum) temperature gridded datasets developed for peninsular Spain and the Balearic islands. The updated version [v4](http://www.meteo.unican.es/spain02_update), which is available in the UDG, includes three different resolutions (0.11º, 0.22º and 0.44º in rotated coordinates matching Euro-CORDEX grids) for the period 1971-2007.
 
