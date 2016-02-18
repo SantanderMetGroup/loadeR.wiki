@@ -282,6 +282,7 @@ par(mfrow = c(1,2))
 plotMeanField(tp)
 plotMeanField(tp_annual)
 ```
+![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation14.png)
 
 
 ***
