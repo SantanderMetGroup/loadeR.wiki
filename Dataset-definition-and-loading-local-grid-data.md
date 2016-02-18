@@ -21,13 +21,41 @@ This new directory contains 6 NetCDF files, each corresponding to a different va
 
 ```r
 list.files (dir, pattern = "\\.nc$")
+
+## [1] "NCEP_2T.nc"  "NCEP_pr.nc"  "NCEP_Q.nc"   "NCEP_SLP.nc" "NCEP_T.nc"  
+## [6] "NCEP_Z.nc"
 ```
 
 Before opening and loading the data, it is advisable to get an overview of the variables stored, time and spatial extent, units etc. This is done by the `dataInventory` function, which receives as argument the path to the file containing the data (this can be either a NetCDF or a NcML file) and returns a list defining the name, temporal and spatial ranges, and the main attributes of each variable. Each field of the list corresponds to a variable.
 
 ```r
 di <- dataInventory("mydirectory/NCEP_Iberia/NCEP_pr.nc")
+
+## [2016-02-18 10:59:50] Doing inventory ...
+## [2016-02-18 10:59:50] Retrieving info for 'pr' (0 vars remaining)
+## [2016-02-18 10:59:51] Done.
+
 str(di)
+
+## List of 1
+##  $ pr:List of 4
+##   ..$ Description: chr "Total Precipitation (DM)"
+##   ..$ DataType   : chr "float"
+##   ..$ Units      : chr "m"
+##   ..$ Dimensions :List of 3
+##   .. ..$ time:List of 4
+##   .. .. ..$ Type      : chr "Time"
+##   .. .. ..$ TimeStep  : chr "1.0 days"
+##   .. .. ..$ Units     : chr "days since 1950-01-01 00:00:00"
+##   .. .. ..$ Date_range: chr "1961-01-01T00:00:00Z - 2010-12-31T00:00:00Z"
+##   .. ..$ lat :List of 3
+##   .. .. ..$ Type  : chr "Lat"
+##   .. .. ..$ Units : chr "degrees north"
+##   .. .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
+##   .. ..$ lon :List of 3
+##   .. .. ..$ Type  : chr "Lon"
+##   .. .. ..$ Units : chr "degrees east"
+##   .. .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
 ```
 
 
@@ -35,6 +63,11 @@ In this case, the file contains only a variable (Total Precipitation) which name
 
 ```r
 pr <- loadGridData(dataset = "mydirectory/NCEP_Iberia/NCEP_pr.nc", var = "pr")
+
+## [2016-02-18 10:59:51] Defining geo-location parameters
+## [2016-02-18 10:59:51] Defining time selection parameters
+## [2016-02-18 10:59:51] Retrieving data subset ...
+## [2016-02-18 10:59:52] Done
 ```
 
 
@@ -43,6 +76,28 @@ The element `Data` of the list is a N-dimensional array, where N is the number o
 
 ```r
 str(pr)
+
+## List of 4
+##  $ Variable:List of 2
+##   ..$ varName: chr "pr"
+##   ..$ level  : NULL
+##   ..- attr(*, "use_dictionary")= logi FALSE
+##   ..- attr(*, "description")= chr "Total Precipitation (DM)"
+##   ..- attr(*, "units")= chr "m"
+##   ..- attr(*, "longname")= chr "pr"
+##   ..- attr(*, "daily_agg_cellfun")= chr "none"
+##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
+##   ..- attr(*, "verification_time")= chr "none"
+##  $ Data    : num [1:18262, 1:6, 1:9] 2.28e-04 0.00 0.00 0.00 3.08e-05 ...
+##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
+##  $ xyCoords:List of 2
+##   ..$ x: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
+##   ..$ y: num [1:6] 35 37.5 40 42.5 45 47.5
+##   ..- attr(*, "projection")= chr "LatLonProjection"
+##  $ Dates   :List of 2
+##   ..$ start: chr [1:18262] "1961-01-01 00:00:00 GMT" "1961-01-02 00:00:00 GMT" "1961-01-03 00:00:00 GMT" "1961-01-04 00:00:00 GMT" ...
+##   ..$ end  : chr [1:18262] "1961-01-01 00:00:00 GMT" "1961-01-02 00:00:00 GMT" "1961-01-03 00:00:00 GMT" "1961-01-04 00:00:00 GMT" ...
+##  - attr(*, "dataset")= chr "/oceano/gmeteo/WORK/WWW/loadeR/data/Iberia_NCEP/NCEP_pr.nc"
 ```
 
 We can apply an aggregation function to obtain daily (`aggr.d`) or monthly (`aggr.m`) data (a "NOTE" is returned with the aggregation details) from the original data:
@@ -51,6 +106,12 @@ We can apply an aggregation function to obtain daily (`aggr.d`) or monthly (`agg
 monthlyPr <- loadGridData(dataset = "/oceano/gmeteo/WORK/WWW/loadeR/data/Iberia_NCEP/NCEP_pr.nc", 
                    var = "pr",
                    aggr.m = "sum")
+
+## [2016-02-18 10:59:52] Defining geo-location parameters
+## [2016-02-18 10:59:52] Defining time selection parameters
+## NOTE: Daily data will be monthly aggregated
+## [2016-02-18 10:59:53] Retrieving data subset ...
+## [2016-02-18 10:59:54] Done
 ```
 
 Some drawing functionalities have been included in `loadeR`. For example, a first analysis of the data could be to explore the mean field for a defined period and region. This typical plotting operation has been included as a function called `plotMeanField` in `loadeR` and can be directly obtained using:
@@ -58,6 +119,7 @@ Some drawing functionalities have been included in `loadeR`. For example, a firs
 ```r
 plotMeanField(pr)
 ```
+
 
 # Loading from a dataset (.ncml)
 
@@ -67,8 +129,7 @@ In order to aggregate the NetCDF files to form a unique dataset (NcML), we can j
 
 ```r
 makeAggregatedDataset(source.dir = dir, ncml.file = "mydirectory/NCEP_Iberia/Iberia_NCEP.ncml", verbose = TRUE)
-```
-```r
+
 ## [2015-10-22 13:08:07] Creating dataset from 6 files
 ## [2015-10-22 13:08:07] Scanning file 1 out of 6
 ## [2015-10-22 13:08:07] Scanning file 2 out of 6
@@ -84,8 +145,7 @@ This is how this ***NcML*** looks:
 
 ```r
 system("cat mydirectory/Iberia_NCEP/Iberia_NCEP.ncml")
-```
-```r
+
 ## <?xml version="1.0" encoding="UTF-8"?>
 ## <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
 ##   <aggregation type="union">
@@ -113,18 +173,52 @@ ncep.local <- "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
 
 ```r
 di <- dataInventory(ncep.local)
+
+## [2016-02-18 10:59:55] Doing inventory ...
+## [2016-02-18 10:59:55] Retrieving info for 'Z' (5 vars remaining)
+## [2016-02-18 10:59:55] Retrieving info for 'T' (4 vars remaining)
+## [2016-02-18 10:59:55] Retrieving info for 'Q' (3 vars remaining)
+## [2016-02-18 10:59:55] Retrieving info for '2T' (2 vars remaining)
+## [2016-02-18 10:59:55] Retrieving info for 'SLP' (1 vars remaining)
+## [2016-02-18 10:59:55] Retrieving info for 'pr' (0 vars remaining)
+## [2016-02-18 10:59:55] Done.
 ```
 
 The inventory returns a list named of length *n*, being *n* the number of variables stored in the dataset, being the names the label in the file of each variable:
 
 ```r
 names(di)
+
+## [1] "Z"   "T"   "Q"   "2T"  "SLP" "pr"
 ```
 
 For each variable in the dataset (e.g., T), the following information is given:
 
 ```r
 str(di$T)
+
+## List of 4
+##  $ Description: chr "Temperature"
+##  $ DataType   : chr "float"
+##  $ Units      : chr "K"
+##  $ Dimensions :List of 4
+##   ..$ time :List of 4
+##   .. ..$ Type      : chr "Time"
+##   .. ..$ TimeStep  : chr "1.0 days"
+##   .. ..$ Units     : chr "days since 1950-01-01 00:00:00"
+##   .. ..$ Date_range: chr "1961-01-01T00:00:00Z - 2010-12-31T00:00:00Z"
+##   ..$ level:List of 3
+##   .. ..$ Type  : chr "Pressure"
+##   .. ..$ Units : chr "millibar"
+##   .. ..$ Values: num [1:4] 500 700 850 1000
+##   ..$ lat  :List of 3
+##   .. ..$ Type  : chr "Lat"
+##   .. ..$ Units : chr "degrees north"
+##   .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
+##   ..$ lon  :List of 3
+##   .. ..$ Type  : chr "Lon"
+##   .. ..$ Units : chr "degrees east"
+##   .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
 ```
 
 So T is air temperature, and has four vertical levels (500, 700, 850 and 1000 hPa).
@@ -140,6 +234,11 @@ T1000 <- loadGridData(dataset = ncep.local,
                               latLim= c(35,45), 
                               season= 6:8, 
                               years = 1981:2000)
+
+## [2016-02-18 10:59:56] Defining geo-location parameters
+## [2016-02-18 10:59:56] Defining time selection parameters
+## [2016-02-18 10:59:56] Retrieving data subset ...
+## [2016-02-18 10:59:56] Done
 
 ```
 
