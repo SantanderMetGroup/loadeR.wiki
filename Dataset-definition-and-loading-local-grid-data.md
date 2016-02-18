@@ -120,7 +120,7 @@ Some drawing functionalities have been included in `loadeR`. For example, a firs
 plotMeanField(pr)
 ```
 
-![Image](http://meteo.unican.es/work/loadeR/wiki/figs/ModelData_1.png)
+![Image](http://meteo.unican.es/work/loadeR/wiki/figs/ModelData_1.png?raw=true)
 
 
 # Loading from a dataset (.ncml)
