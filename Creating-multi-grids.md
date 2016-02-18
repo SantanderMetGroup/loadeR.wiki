@@ -1,5 +1,5 @@
 
-#Creating a multifield from existing fields
+###Creating a multifield from existing fields
 
 An object formed by two or more variables sharing a common grid and time span is termed a **multifield**. The constructor `makeMultiField` allows creating a multifield from a collection of fields. The spatial and temporal consistency of the different fields must be checked by the user, which can resort to the `interpGridData` and `getGrid` methods to this aim. Otherwise, the function will stop raising an error.
 
