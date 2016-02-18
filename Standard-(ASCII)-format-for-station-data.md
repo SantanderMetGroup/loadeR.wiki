@@ -14,7 +14,7 @@ value <- "mydirectory/VALUE_ECA_86_v2"
 ```
 
 
-___NOTE___: To see examples of available station data go to section [3.2. Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OaccessingLoadingStationData.html).
+___NOTE___: To see examples of available station data go to section [3.2. Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingLoadingStationData.html).
 
 
 Station data is stored as a collection of csv files strictly following this structure:
@@ -68,7 +68,7 @@ head(read.table("mydirectory/VALUE_ECA_86_v2/tmin.txt", header = T))
 ```
 
 
-___NOTE___: To see examples of available station data go to section [3.2. Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OaccessingLoadingStationData.html).
+___NOTE___: To see examples of available station data go to section [3.2. Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingLoadingStationData.html).
 
 
 ***
