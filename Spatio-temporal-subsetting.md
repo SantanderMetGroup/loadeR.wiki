@@ -1,9 +1,8 @@
 
-Function `subsetFied` in loadeR allows to make subsets of the loaded grid data, hence, the needed data can be loaded at once and then make subsets of the geographic domain or the time period creating several objects from the same data.
+Function `subsetFied` in `loadeR` allows to make subsets of the loaded grid data, hence, the needed data can be loaded at once and then make subsets of the geographic domain or the time period creating several objects from the same data.
 
-Time period:
+#### Time period:
 ```r
-
 data(NCEP_Iberia_tas)
 range(NCEP_Iberia_tas$Dates)
 
@@ -44,8 +43,7 @@ str(sub.time)
 
 ```
 
-
-Geographic domain:
+#### Geographic domain:
 ```r
 
 data(NCEP_Iberia_tas)
@@ -81,7 +79,7 @@ plotMeanField(sub.geo.multi)
 
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation5.png)
 
-Field:
+#### Grid from a multigrid:
 
 ```r
 
