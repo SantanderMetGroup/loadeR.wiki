@@ -1,6 +1,5 @@
 
-In this worked example we will use the same local dataset as that used in section [2.1. Dataset definition and loading local grid data](http://meteo.unican.es/work/loadeR/wiki/html/MDdatasetDefinition.html). This dataset comes from the NCEP/NCAR reanalysis 1 encompassing the period 1961-2010 for the Iberian Peninsula domain and is available in a tar.gz file that can be downloaded and stored in a local directory as follows:
-
+In this worked example we will use the same local dataset as that used in section [2.1. Dataset definition and loading local grid data](http://meteo.unican.es/work/loadeR/wiki/html/MDdatasetDefinition.html). This dataset comes from the NCEP/NCAR Reanalysis 1 encompassing the period 1961-2010 for the Iberian Peninsula domain and is available in a tar.gz file that can be downloaded and stored in a local directory as follows:
 
 ```r
 download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz", 
@@ -10,13 +9,12 @@ untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
 
 ```
 
-
 ```r
 # First, the path to the ncml file is defined:
 ncep.local <- "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
 ```
 
-###Direct data loading 
+### Direct data loading 
 
 Before data loading, we do the inventory of the NcML file to identify the desired variable.
 ```r
@@ -70,35 +68,10 @@ pr <- loadGridData(ncep.local,
 ## [2016-02-17 20:02:41] Done
 ```
 
+### Data loading with the dictionary file (homogeneization)
 
-###Data loading with the dictionary file (homogeneization)
+The dictionary file is the tool used in `loadeR` to homogenize the variables according to its vocabulary:
 
-The dictionary file is the tool used in loadeR for variable homogeneization. It gives the nomenclature between the standard naming convention of the vocabulary and the dataset naming. In this worked example, the dictionary file can be accessed at the location where the tar.gz file has been extracted (NCEP_Iberia.dic).
-
-
-
-```r
-dictionary <- "mydirectory/NCEP_Iberia/Iberia_NCEP.dic"
-```
-```r
-read.table(dictionary, header = TRUE, sep = ",")
-
-##   identifier short_name time_step lower_time_bound upper_time_bound aggr_fun  offset        scale deaccum
-## 1        hus          Q       24h                0               24     mean    0.00    1.0000000       0
-## 2        psl        SLP       24h                0               24     mean    0.00    1.0000000       0
-## 3         ta          T       24h                0               24     mean -273.15    1.0000000       0
-## 4          z          Z       24h                0               24     mean    0.00    0.1020408       0
-## 5        tas         2T       24h                0               24     mean -273.15    1.0000000       0
-## 6         tp         pr       24h                0               24      sum    0.00 1000.0000000       0
-```
-
-####Variable name
-
-When loading data with function `loadGridData`, the particular variables of each dataset are translated -and transformed if necessary- into the common vocabulary by means of a dictionary if the argument `dictionary = TRUE` is specifyed, the function will perform all the necessary transformations to return the standard variables, as defined in the vocabulary. Thus, by means of the dictionary we do not need to care about specific variable names into different datasets.
-
-Next, we illustrate a simple example of the use of the dictionary file. 
-
-We can check the standard variable name for the total precipitation with function `showVocabulary`:
 ```r
 showVocabulary()
 
@@ -131,7 +104,30 @@ showVocabulary()
 ## 26        zsg             surface geopotential height               m
 ```
 
-The standard name for the total precipitation is "tp".
+It gives the nomenclature between the standard naming convention of the vocabulary and the dataset naming. In this worked example, the dictionary file can be accessed at the location where the tar.gz file has been extracted (NCEP_Iberia.dic).
+
+```r
+dictionary <- "mydirectory/NCEP_Iberia/Iberia_NCEP.dic"
+```
+```r
+read.table(dictionary, header = TRUE, sep = ",")
+
+##   identifier short_name time_step lower_time_bound upper_time_bound aggr_fun  offset        scale deaccum
+## 1        hus          Q       24h                0               24     mean    0.00    1.0000000       0
+## 2        psl        SLP       24h                0               24     mean    0.00    1.0000000       0
+## 3         ta          T       24h                0               24     mean -273.15    1.0000000       0
+## 4          z          Z       24h                0               24     mean    0.00    0.1020408       0
+## 5        tas         2T       24h                0               24     mean -273.15    1.0000000       0
+## 6         tp         pr       24h                0               24      sum    0.00 1000.0000000       0
+```
+
+#### Variable name
+
+When loading data with function `loadGridData`, the particular variables of each dataset are translated -and transformed if necessary- into the common vocabulary by means of a dictionary if the argument `dictionary = TRUE` is specified. The function will perform all the necessary transformations to return the standard variables, as defined in the vocabulary. Thus, by means of the dictionary we do not need to care about specific variable names into different datasets.
+
+Next, we illustrate a simple example of the use of the dictionary file. 
+
+The standard variable name for the total precipitation is "tp".
 
 ```r
 pr2 <- loadGridData(ncep.local, var = "tp", dictionary = TRUE)
@@ -143,7 +139,6 @@ pr2 <- loadGridData(ncep.local, var = "tp", dictionary = TRUE)
 ## [2016-02-17 20:02:42] Done
 ```
 
-
 The NCEP dataset uses the variable name "pr" for precipitation, thus, if we use the standard name "tp" to load the data without a dictionary, function `loadGridData` will return an error:
 
 ```r
@@ -154,9 +149,9 @@ pr3 <- loadGridData(ncep.local, var = "tp", dictionary = FALSE)
 ## Check 'dataInventory' output and/or dictionary 'identifier'.
 ```
 
-####Variable units
+#### Variable units
 
-Another useful operation maid by means of the dictionary is the unit transformation. Since the standard units for "tp" are milimeters, in this examlpe, the dictionary also transforms meters into milimeters. This is done by the scaling factor that is set in the dictionary file (in this case 1000). We realize about the transformation comparing the structures of the objects created above: pr (without dictionary) and pr2 (with dictionary).
+Another useful operation maid by means of the dictionary is the unit transformation. Since the standard units for "tp" are millimetres, in this example, the dictionary also transforms meters into millimetres. This is done by the scaling factor that is set in the dictionary file (in this case 1000). We realize about the transformation comparing the structures of the objects created above: pr (without dictionary) and pr2 (with dictionary).
 
 ```r
 str(pr[1:2])
@@ -192,7 +187,14 @@ str(pr2[1:2])
 ##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
 ```
 
+#### Other parameters 
 
+As you can see in the example, there are other parameters which define the temporal characteristics of the data or if a more sophisticated operations are needed to obtain the final data according to the vocabulary.
+
+* **time_step**: time scale of the data.
+* **lower_time_bound** and **upper_time_bound**: temporal range of the data.
+* **aggr_fun**: temporal aggregation of the data (e.g. max/mean in case of maximum/mean temperature).
+* **deaccum**: in case of cumulative variables (e.g. precipitation) sometimes to obtain the data associated to a particular period it is needed to subtract two consecutive data (deaccumulate). This case are considered with this parameter when it is activated (deaccum=`1`).
 
 ***
 
