@@ -1,8 +1,5 @@
 
-Weather station data are most often stored in the form of text/csv files. 
-
-
-In the following, we describe the standard format for observational datasets. The VALUE ECA&D dataset is going to be used as example, which contains weather data of 86 stations spread over Europe, and is available for download:
+Weather station data are most often stored in the form of text/csv files instead NetCDF. In the following, we describe the standard format for observational datasets considered in `loadeR`, which is the same defined within the [COST Action VALUE](http://www.value-cost.eu/). Then, the [VALUE ECA&D dataset](http://www.value-cost.eu/data) is going to be used as example, which contains weather data of 86 stations spread over Europe, and is available for download:
 
 ```r
 download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
@@ -13,20 +10,18 @@ untar("mydirectory/VALUE_ECA_86_v2.tar.gz", exdir = "mydirectory")
 value <- "mydirectory/VALUE_ECA_86_v2"
 ```
 
-
 ___NOTE___: To see examples of available station data go to section [3.2. Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingLoadingStationData.html).
 
+Station data and metadata are stored as a collection of csv files strictly following this structure:
 
-Station data is stored as a collection of csv files strictly following this structure:
+### stations.txt
 
-###stations.txt
-
-This file contains the information regarding the weather stations. The first three columns are the minimum information required for defining an station dataset, so these are compulsory. The remaining data (altitude and source) are an example of optional metadata than can be additionally included in the dataset. The datasets can have as many metadata as one may want, but columns `station_id`, `longitude` and `latitude` are compulsory, and their names must match exactly the ones shown in this example. 
+This file contains the information regarding the weather stations. The first three columns are the minimum information required for defining an station dataset, so these are compulsory. The remaining data (altitude and source in this case) are an example of optional metadata than can be additionally included in this file. The datasets can have as many metadata as one may want, but columns `station_id`, `longitude` and `latitude` are mandatory, and their names must match exactly the ones shown in this example. 
 
 ```r
 head(read.table("mydirectory/VALUE_ECA_86_v2/stations.txt", header = T))
 
-##   station_id.      name. longitude.  latitude. altitude. source
+##   station_id,      name, longitude,  latitude, altitude, source
 ## 1     000012,      GRAZ, 15.450000, 47.083100,      366,  ECA&D
 ## 2     000013, INNSBRUCK, 11.400000, 47.266700,      577,  ECA&D
 ## 3     000014,  SALZBURG, 13.000000, 47.800000,      437,  ECA&D
@@ -34,9 +29,7 @@ head(read.table("mydirectory/VALUE_ECA_86_v2/stations.txt", header = T))
 ## 5     000016,      WIEN, 16.350000, 48.233100,      198,  ECA&D
 ## 6     000017,     UCCLE,  4.366400, 50.800000,      100,  ECA&D
 ```
-
-
-###variables.txt
+### variables.txt
 This file contains the information regarding the variables contained in the dataset, including their identification (`variable`), description (`name`), units of measure (`unit`), the code used to identify missing data (`missing_code`) and other info that can be optionally included (e.g. `type`).
 
 ```r
@@ -50,7 +43,7 @@ head(read.table("mydirectory/VALUE_ECA_86_v2/variables.txt", header = T))
 
 ```
 
-###Data files
+### Data files
 Variables are stored separately in text files named as indicated by the **variable** field in the **variables.txt** file. The first column of the file represents the observation date dates, following the format *YYYYMMDD*. More exceptionally in downscaling applications, time records for subdaily data can be indicated using the format *YYYYMMDDHH*. The remaining columns (2 to n) correspond to the observed series at each station, following the order of the **stations.txt** file.
 This is a (truncated) example file for the minimum daily temperature data of this dataset:
 
