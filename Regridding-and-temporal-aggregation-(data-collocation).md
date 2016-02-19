@@ -1,8 +1,7 @@
 
-###Regridding and interpolation
+### Regridding and interpolation
 
-Function `interpData` in loadeR performs interpolation of a gridded or points dataset into a new user-defined spatial pattern using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP reanalysis dataset and point (station) data from the VALUE ECA\&D observational dataset.
-
+Function `interpData` in `loadeR` performs interpolation of a gridded or points dataset into a new user-defined spatial pattern using bilinear weights or nearest-neighbour methods. In the following, we illustrate the different options that are supported using gridded data from the NCEP/NCAR Reanalysis 1 dataset and point (station) data from the VALUE ECA\&D observational dataset (see previous section for more information about these datasets).
 
 Grid data:
 ```r
@@ -50,7 +49,6 @@ value <- "mydirectory/VALUE_ECA_86_v2"
 
 ```
 
-
 ```r
 obs <- loadStationData(dataset = value, var= "tmean", lonLim = c(-12,10), latLim = c(33,47), 
                        season = c(12,1,2), years = 1991:2000)
@@ -68,9 +66,7 @@ world(add=TRUE)
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation8.png)
 
-
-####From grid to grid
-
+#### From grid to grid
 
 ```r
 # Bilinear interpolation to a smaller domain centered in Spain using a 0.5 degree resolution
@@ -87,10 +83,9 @@ plotMeanField(t1000.djf.05)
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation9.png)
 
+Note that new attributes "interpolation", "resX" and "resY" indicate that the original data have been interpolated:
 
 ```r
-# New attributes "interpolation", "resX" and "resY" indicate that the original data have been
-# interpolated:
 attributes(t1000.djf.05$xyCoords)
 
 ## $names
@@ -126,9 +121,7 @@ plotMeanField(t1000.djf.05)
 
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation10.png)
 
-
-The `new.Coordinates`argument can be filled with an existing grid of other **filed** data. We can use function `getGrid`to extract the coordinates:
-
+The `new.Coordinates`argument can be filled with an existing grid of other loaded data. We can use function `getGrid`to extract the coordinates:
 
 ```r
 data(tp_forecast)
@@ -151,10 +144,9 @@ plotMeanField(t1000.djf.new)
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation11.png)
 
 
-####From grid to points
+#### From grid to points
 
 ```r
-
 new.Coordinates <- list(x = obs$xyCoords[,1], y = obs$xyCoords[,2])
 attr(new.Coordinates,"type") <- "location"
 
@@ -174,12 +166,11 @@ world(add=TRUE)
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation12.png)
 
 
-####From points to grid
-
+#### From points to grid
 
 ```r
 new.Coordinates <- list(x = t1000.djf$xyCoords$x, y = t1000.djf$xyCoords$y)
-#or...
+# or...
 new.Coordinates <- getGrid(t1000.djf)
 
 t1000.djf.new <- interpData(obs, new.Coordinates = new.Coordinates, method = "bilinear")
@@ -189,16 +180,12 @@ plotMeanField(t1000.djf.new)
 
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation13.png)
 
+### Time aggregation
 
-###Time aggregation
+Function `timeAggregation` in `loadeR` performs data transformation to the desired time scale ("daily", "monthly" or "annual") by specifying an aggregation function. In this example, daily precipitation data is loaded and the annual accumulated precipitation (sum of the daily precipitation) is obtained:
 
-
-Function `timeAggregation` in loadeR performs data transformation to the desired time scale ("daily", "monthly" or "annual") by specifiyng an aggregation function. In this example, daily precipitation data is loaded and the annual accumulated precipitation (sum of the daily precipitation) is obtained. 
-
-
+* Download NCEP (model data) datasets:
 ```r
-
-# Download NCEP (model data) datasets
 dir.create("mydirectory")
 download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz",
               destfile = "mydirectory/Iberia_NCEP.tar.gz")
@@ -208,8 +195,9 @@ untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
 ncep <- "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
 
 ```
+* Loading precipitation for the period 1991-2000:
+
 ```r
-# Load precipitation for 1991-2000
 tp <- loadGridData(ncep, 
                    var = "tp", 
                    lonLim = c(-12,10), 
@@ -222,8 +210,10 @@ tp <- loadGridData(ncep,
 ## [2016-02-18 10:47:47] Defining time selection parameters
 ## [2016-02-18 10:47:48] Retrieving data subset ...
 ## [2016-02-18 10:47:48] Done
+```
+* Obtaining the annual accumulated precipitation:
 
-# Annual accumulated precipitation
+```r
 tp_annual <- timeAggregation(tp, aggr.d = "sum", aggr.m = "sum", aggr.y = "sum")
 
 ## Data is not sub-daily: aggr.d will be ignored
@@ -235,7 +225,7 @@ tp_annual <- timeAggregation(tp, aggr.d = "sum", aggr.m = "sum", aggr.y = "sum")
 ## [2016-02-18 10:47:48] Done.
 ```
 
-The message returned by the function reports that the input data is not sub-dalily, thus we could ommit the `aggr.d` argument:
+The message returned by the function reports that the input data is not sub-dalily, thus we could omit the `aggr.d` argument:
 
 ```r
 tp_annual <- timeAggregation(tp, aggr.m = "sum", aggr.y = "sum")
@@ -258,7 +248,7 @@ tp_annual <- timeAggregation(tp, aggr.y = "sum")
 ## [2016-02-18 10:47:49] Done.
 ```
 
-To obtain monthly data, argument `aggr.y` is ommited:
+To obtain monthly data, argument `aggr.y` is omitted:
 ```r
 tp_monthly <- timeAggregation(tp, aggr.m = "sum")
 
