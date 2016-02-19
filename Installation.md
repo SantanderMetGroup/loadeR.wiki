@@ -20,7 +20,7 @@ If Java is installed and adequately configured in your computer, the `rJava` pac
 
 `ERROR: configuration failed for package ‘rJava’`
 
-This type of error most often appears when R does not find Java support in your system. In other words, R can't figure out where java is located in your system. In this case, the environment variable JAVA_HOME must be set to point to a specific JRE/JDK, either through the command line or within the R environment (this is detailed in the [R documentation](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Java-support)). 
+This type of error most often appears when R does not find Java support in your system. In other words, R can't figure out where Java is located in your system. In this case, the environment variable JAVA_HOME must be set to point to a specific JRE/JDK, either through the command line or within the R environment (this is detailed in the [R documentation](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Java-support)). 
 
 For instance, a typical setting for ‘x86_64’ Linux is
 
@@ -36,7 +36,7 @@ From R, it is possible to check the JAVA_HOME path by typing:
 ```{r}
 Sys.getenv("JAVA_HOME")
 ```
-This will return an empty value is this variable is not set. We can manually set it within R using `Sys.setenv`, as follows (for instance a typical windows path):
+This will return an empty value if this variable is not set. We can manually set it within R using `Sys.setenv`, as follows (for instance a typical Windows path):
 
 ```{r}
 Sys.setenv(JAVA_HOME = "C:\\Program Files (x86)\\Java\jdk1.7.0\\jre")
@@ -62,7 +62,7 @@ As a general rule, it is highly recommended to install `rJava` from the terminal
 
 ##### MacOSX
 
-* Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
+Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
 
 `~$ R`
 
@@ -72,19 +72,18 @@ As a general rule, it is highly recommended to install `rJava` from the terminal
 
 Some links with further information follow: 
 
-* java and OS X: ​http://stackoverflow.com/questions/26948777/how-can-i-make-java-use-the-newer-version-of-java-on-osx
+* Java and OS X: ​http://stackoverflow.com/questions/26948777/how-can-i-make-java-use-the-newer-version-of-java-on-osx
 * rJava and OS X: https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
-* java and Rstudio: https://support.rstudio.com/hc/en-us/community/posts/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
+* Java and Rstudio: https://support.rstudio.com/hc/en-us/community/posts/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 
 ##### Windows
 
-As windows is by default installed for both 32 and 64 bit architectures, conflicts are usual. In order to adequately configure R and Java in Windows, the next steps should be followed:
+As Windows is by default installed for both 32 and 64 bit architectures, conflicts are usual. In order to adequately configure R and Java in Windows, the next steps should be followed:
 
-1. As both directories, `C:/Program Files` and `C:/Program Files (x86)` exist, it may happen that R is looking for Java in one of them that does not hold the Java directory  with a suitable Java version (see above). Then, it should match the R version we are running.
-2. R (and RStudio if used) must work in the same architecture that the Java version. In RStudio, it is possible to set the R version in the Menu Tools --> Global options --> General
-3. The right `rJava` version matching the selected architecture should be installed. This can be checked by inspecting the existence of the directory x64 or i386 within the rJava folder created when installing the package, typically in something like `C:\Users\user\Documents\R\win-library\3.2\rJava`.
-
+* As both directories, `C:/Program Files` and `C:/Program Files (x86)` exist, it may happen that R is looking for Java in one of them that does not hold the Java directory with a suitable Java version (see above). Then, it should match the R version we are running.
+* R (and RStudio if used) must work in the same architecture that the Java version. In RStudio, it is possible to set the R version in the Menu Tools --> Global options --> General
+* The right `rJava` version matching the selected architecture should be installed. This can be checked by inspecting the existence of the directory x64 or i386 within the rJava folder created when installing the package, typically in something like `C:/Users/user/Documents/R/win-library/3.2/rJava`.
 
 #### Java version
 
-As indicated before, the `loadeR` package will have limited functionality (and eventually will raise errors) when using obsolete versions of java (v < 1.7x). In order to detect possible problems in advance, a message with the autodetected java version by R will be given on `loadeR` start. Old versions will raise a warning.
+As indicated before, the `loadeR` package will have limited functionality (and eventually will raise errors) when using obsolete versions of Java (v < 1.7x). In order to detect possible problems in advance, a message with the autodetected Java version by R will be given on `loadeR` start. Old versions will raise a warning.
