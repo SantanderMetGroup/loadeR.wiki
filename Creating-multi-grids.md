@@ -1,5 +1,5 @@
 
-### Creating a multigrid from existing fields
+### Creating a multigrid from existing grids
 
 An object formed by two or more variables sharing a common spatial grid and time span is termed a **multigrid**. The constructor `makeMultiField` allows creating a multigrid from a collection of grids. The spatial and temporal consistency of the different grids must be checked by the user, which can resort to the `interpData` and `getGrid` methods to this aim. Otherwise, the function will stop raising an error.
 
