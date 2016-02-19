@@ -109,76 +109,18 @@ The dimensions are always arranged in their canonical order, this is time > lat 
 
 As in the case of the model, aggregation and drawing functions could be applied (see section [2.1. Dataset definition and loading local grid data](https://github.com/SantanderMetGroup/loadeR/wiki/Dataset%20definition%20and%20loading%20local%20grid%20data)).
 
-
-Aggregation functions can be applied directly along the selected dimension of the array using `apply`. For instance, in this example we plot the mean for the selected period, just applying the `mean` function along the `lon` and `lat` dimensions. (Note that this example uses the `image.plot` and `world` functions from package `fields`).
-
-```r
-require(fields)
-meanField2D <- apply(example1.grid$Data, MARGIN = c(3,2), FUN = mean)
-image.plot(example1.grid$xyCoords$x, example1.grid$xyCoords$y, meanField2D, asp = 1)
-world(add = TRUE)
-```
-
-![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations5.png)
-
-However, this typical plotting operation has been included as a function called `plotMeanField` in `loadeR`, so the above figure can be directly obtained using:
-
-```r
-plotMeanField(example1.grid)
-```
-
 ### Examples of available gridded observations
 #### E-OBS
 
 The E-OBS dataset ([Haylock et al., 2008](http://eca.knmi.nl/download/ensembles/Haylock_et_al_2008.pdf) and [van den Besselaar et al., 2011](http://www.agu.org/pubs/crossref/2011/2010JD015468.shtml)), developed within the EU-funded project [ENSEMBLES](http://eca.knmi.nl/download/ensembles/ensembles.php), is the current reference daily gridded dataset for Europe. It is defined on two resolutions both in rotated (0.22º and 0.44º) and regular (0.25º and 0.50º) grids. In this example the last version ([v12](http://eca.knmi.nl/download/ensembles/ensembles.php)) of the high-resolution regular grid has been used.
 
-![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations6.png)
-
 #### WFDEI: WATCH-Forcing-Data-ERA-Interim
 
 [WFDEI](http://www.eu-watch.org/data_availability) consists in 3-hourly and daily meteorological variables for the global land surface ([Weedon et al., 2011](http://journals.ametsoc.org/doi/abs/10.1175/2011JHM1369.1)).  It is a meteorological forcing dataset covering the period 1979 – 2012 produced using the methodology developed in the EU-funded project [WATCH](http://www.eu-watch.org/) applied to ERA-Interim data. Is is available through the  ** User Data Gateway (UDG)** (see section [2.3. Loading data from the User Data Gateway](http://meteo.unican.es/work/loadeR/wiki/html/MDloadingFromUDG.html)).
 
-```r
-loginUDG(username = "myusr", password = "mypswrd")
-```
-```r
-w <- loadGridData(dataset = "http://meteo.unican.es/tds5/dodsC/wfdei/wfdei_daily.ncml",
-                var = "tasmax",
-                season = 7,
-                years = 1991)
-
-## [2016-02-18 11:04:59] Opening connection with remote server...
-## [2016-02-18 11:05:00] Connected successfuly
-## [2016-02-18 11:05:00] Defining geo-location parameters
-## [2016-02-18 11:05:00] Defining time selection parameters
-## [2016-02-18 11:05:00] Retrieving data subset ...
-## [2016-02-18 11:05:05] Done
-
-plotMeanField(w)
-```
-
-![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations7.png)
-
 #### Spain_02
 
 [Spain02](http://meteo.unican.es/en/datasets/spain02) is a series of high-resolution daily precipitation and (maximum and minimum) temperature gridded datasets developed for peninsular Spain and the Balearic islands. The updated version [v4](http://www.meteo.unican.es/spain02_update), which is available in the UDG, includes three different resolutions (0.11º, 0.22º and 0.44º in rotated coordinates matching Euro-CORDEX grids) for the period 1971-2007.
-
-```r
-sp <- loadGridData(dataset = "http://meteo.unican.es/tds5/dodsC/Spain02/Spain022_aa_3d.ncml",
-                var = "tasmax",
-                season = 7,
-                years = 1991)
-
-## [2016-02-18 11:05:07] Opening connection with remote server...
-## [2016-02-18 11:05:08] Connected successfuly
-## [2016-02-18 11:05:08] Defining geo-location parameters
-## [2016-02-18 11:05:08] Defining time selection parameters
-## [2016-02-18 11:05:08] Retrieving data subset ...
-## [2016-02-18 11:05:08] Done
-
-# plotMeanField(sp)
-```
-![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations8.png)
 
 ***
 [<-- Home page of the Wiki](https://github.com/SantanderMetGroup/loadeR/wiki)
