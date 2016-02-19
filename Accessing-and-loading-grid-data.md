@@ -107,6 +107,9 @@ str(example1.grid$Data)
 
 The dimensions are always arranged in their canonical order, this is time > lat > lon in this case.
 
+As in the case of the model, aggregation and drawing functions could be applied (see section [2.1. Dataset definition and loading local grid data](https://github.com/SantanderMetGroup/loadeR/wiki/Dataset%20definition%20and%20loading%20local%20grid%20data)).
+
+
 Aggregation functions can be applied directly along the selected dimension of the array using `apply`. For instance, in this example we plot the mean for the selected period, just applying the `mean` function along the `lon` and `lat` dimensions. (Note that this example uses the `image.plot` and `world` functions from package `fields`).
 
 ```r
