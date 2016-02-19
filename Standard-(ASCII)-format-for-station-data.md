@@ -1,5 +1,5 @@
 
-Weather station data are most often stored in the form of text/csv files instead NetCDF. In the following, we describe the standard format for observational datasets considered in `loadeR`, which is the same defined within the [COST Action VALUE](http://www.value-cost.eu/). Then, the [VALUE ECA&D dataset](http://www.value-cost.eu/data) is going to be used as example, which contains weather data of 86 stations spread over Europe, and is available for download:
+Weather station data are most often stored in the form of text/csv files instead NetCDF. In the following, we describe the standard format for observational datasets considered in `loadeR`, which is the same defined within the [COST Action VALUE](http://www.value-cost.eu/). Then, the [VALUE ECA\&D dataset](http://www.value-cost.eu/data) is going to be used as example, which contains weather data of 86 stations spread over Europe, and is available for download:
 
 ```r
 download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
