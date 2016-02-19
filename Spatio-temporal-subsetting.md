@@ -59,7 +59,7 @@ plotMeanField(sub.geo)
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation3.png)
 
-`subsetField` can be applied to a *multifield*:
+`subsetField` can be applied to a *multigrid*:
 
 ```r
 data(NCEP_Iberia_tp)
