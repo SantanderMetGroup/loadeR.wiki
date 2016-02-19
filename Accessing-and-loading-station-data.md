@@ -302,7 +302,7 @@ ___NOTE: The unit for temeparture variables in this dataset is 0.1 ºC. Characte
 
 #### VALUE
 
-The [VALUE ECA\&D dataset](http://www.value-cost.eu/data) dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
+The [VALUE ECA\&D](http://www.value-cost.eu/data) dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
 
 ```r
 download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
