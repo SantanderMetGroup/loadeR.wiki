@@ -1,8 +1,7 @@
 
-###Creating a multifield from existing fields
+### Creating a multigrid from existing fields
 
-An object formed by two or more variables sharing a common grid and time span is termed a **multifield**. The constructor `makeMultiField` allows creating a multifield from a collection of fields. The spatial and temporal consistency of the different fields must be checked by the user, which can resort to the `interpGridData` and `getGrid` methods to this aim. Otherwise, the function will stop raising an error.
-
+An object formed by two or more variables sharing a common spatial grid and time span is termed a **multigrid**. The constructor `makeMultiField` allows creating a multigrid from a collection of grids. The spatial and temporal consistency of the different grids must be checked by the user, which can resort to the `interpData` and `getGrid` methods to this aim. Otherwise, the function will stop raising an error.
 
 ```r
 # Path to the E-OBS dataset
@@ -46,8 +45,7 @@ psl <- loadGridData(dataset = dir.eobs,
 example.mf <- makeMultiField(psl, pr)
 ```
 
-
-Note the behaviour of `plotMeanField` when a multifield is given as input:
+Note the behaviour of `plotMeanField` when a multigrid is given as input:
 
 ```r
 plotMeanField(example.mf)
@@ -55,7 +53,7 @@ plotMeanField(example.mf)
 
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Manipulation1.png)
 
-The data structure of a multifield incorporates a new dimension in the `Data` array, labeled `var`, along which the different variables composing the multifield are stacked:
+The data structure of a multigrid incorporates a new dimension in the `Data` array, labelled `var`, along which the different variables composing the multigrid are stacked:
 
 ```r
 str(example.mf$Data)
@@ -63,7 +61,6 @@ str(example.mf$Data)
 ##  num [1:2, 1:902, 1:41, 1:69] NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN ...
 ##  - attr(*, "dimensions")= chr [1:4] "var" "time" "lat" "lon"
 ```
-
 
 ***
 
