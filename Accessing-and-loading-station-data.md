@@ -5,9 +5,7 @@
 
 The `loadeR` package contains the function `dataInventory` for a quick overview of the data contained in the dataset. In the case of stations data, the main argument to be provided is the path to the directory where the dataset (`stations.txt`, `variables.txt` and associated data) are stored (see section [3.1. Standard (ASCII) format for station data](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/OformatStationData.html) of the Wiki for details on station data format).
 
-For instance, this is a quick overview of the VALUE ECA\&D dataset using `dataInventory`. This dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
-
-
+For instance, this is a quick overview of the [VALUE ECA\&D dataset](http://www.value-cost.eu/data) using `dataInventory`. This dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
 
 ```r
 download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
@@ -53,8 +51,7 @@ str(di)
 ##  $ Summary.stats: NULL
 ```
 
-
-Note that the last element of the inventory, named `Summary.stats` is NULL. By default, the inventory will return the basic information, but setting the argument `return.stats` to TRUE will return also a table summarizing the characteristics of the data (percentage of missing data, mean, min and max values):
+Note that the last element of the inventory, named `Summary.stats` is NULL. By default, the inventory will return the basic information, but setting the optional argument `return.stats` to TRUE will return also a table summarizing the characteristics of the data (percentage of missing data, mean, min and max values):
 
 ```r
 di2 <- dataInventory(value, return.stats= TRUE)
@@ -83,84 +80,7 @@ stationInfo(value)
 ## 4     000015  12.95000  47.0500                     SONNBLICK     3106
 ## 5     000016  16.35000  48.2331                          WIEN      198
 ## 6     000017   4.36640  50.8000                         UCCLE      100
-## 7     000021  15.97810  45.8167                   ZAGREB-GRIC      156
-## 8     000028  24.94780  60.1750           HELSINKI-KAISANIEMI        4
-## 9     000029  25.67830  62.4019          JYVASKYLA-LENTOASEMA      139
-## 10    000030  26.63310  67.3658                     SODANKYLA      179
-## 11    000032   2.36670  47.0667                       BOURGES      161
-## 12    000038   2.33670  48.8231                     PARIS-14E       75
-## 13    000039   5.22670  43.4417           MARSEILLE-MARIGNANE        5
-## 14    000042   8.79920  53.0464                        BREMEN        4
-## 15    000048  11.01170  47.8017              HOHENPEISSENBERG      977
-## 16    000054  13.06390  52.3833                       POTSDAM       81
-## 17    000058  10.98670  47.4219                     ZUGSPITZE     2964
-## 18    000059  19.91670  39.6167                         CORFU       11
-## 19    000062  22.45000  39.6500                       LARISSA       72
-## 20    000063  21.70000  36.8331                       METHONI       51
-## 21    000107   8.31670  56.7667                     VESTERVIG       18
-## 22    000113  10.60000  55.8500                    TRANEBJERG       11
-## 23    000173   9.18920  45.4717                         MILAN      150
-## 24    000175   9.05000  39.2331                      CAGLIARI       21
-## 25    000176  12.58310  41.7831                 ROMA-CIAMPINO      105
-## 26    000177  10.86670  45.3831            VERONA-VILLAFRANCA       68
-## 27    000190  25.50310  69.4667                      KARASJOK      129
-## 28    000191   9.05000  62.1000                KJOEREMSGRENDE      626
-## 29    000192  10.53000  59.0267                       FAERDER        6
-## 30    000194   4.87810  59.3078                        UTSIRA       55
-## 31    000195  31.08440  70.3669                        VARDOE       14
-## 32    000200  23.83310  54.8831                        KAUNAS       77
-## 33    000201  21.06670  55.7331                      KLAIPEDA        6
-## 34    000212  -6.73310  41.8000                      BRAGANCA      690
-## 35    000214  -9.15000  38.7167              LISBOA-GEOFISICA       77
-## 36    000217  21.35000  46.1331                          ARAD      116
-## 37    000219  26.08310  44.5167             BUCURESTI-BANEASA       90
-## 38    000229  -6.82920  38.8831        BADAJOZ-TALAVERALAREAL      185
-## 39    000231  -4.48810  36.6667                        MALAGA        7
-## 40    000232  -4.01030  40.7806                   NAVACERRADA     1894
-## 41    000234  -2.03920  43.3075         SAN-SEBASTIAN-IGUELDO      251
-## 42    000236   0.49139  40.8206 TORTOSA-OBSERVATORIO-DEL-EBRO       44
-## 43    000239   7.58310  47.5500               BASEL-BINNINGEN      316
-## 44    000242   8.96670  46.0000                        LUGANO      300
-## 45    000243   9.35000  47.2500                       SAENTIS     2502
-## 46    000244   8.56670  47.3831              ZUERISWITZERLAND      556
-## 47    000272  -3.20000  55.3167                   ESKDALEMUIR      242
-## 48    000274  -1.26670  51.7667                        OXFORD       63
-## 49    000275  -3.08310  58.4500                          WICK       36
-## 50    000322  -1.73310  48.0667                        RENNES       36
-## 51    000330   9.28310  62.1167                       FOKSTUA      952
-## 52    000332  17.53310  54.7500                          LEBA        2
-## 53    000333  22.25000  52.2500                       SIEDLCE      152
-## 54    000339  24.14390  65.8269                     HAPARANDA        5
-## 55    000349  -6.32000  58.3300                     STORNOWAY        9
-## 56    000350  -4.53310  53.2500                        VALLEY       11
-## 57    000351   0.52389  53.1658                    WADDINGTON       68
-## 58    000355   3.58310  44.1167                  MONT-AIGOUAL     1567
-## 59    000450  24.15000  45.8000                         SIBIU      444
-## 60    000462  11.99420  57.7158                      GOTEBORG        5
-## 61    000465  18.33310  57.6667                         VISBY       42
-## 62    000468   7.89310  54.1764                     HELGOLAND        4
-## 63    000483  13.75580  51.1292             DRESDEN-KLOTZSCHE      227
-## 64    000708  23.50060  60.8139          JOKIOINEN-JOKIOISTEN      104
-## 65    000800   1.37810  43.6231              TOULOUSE-BLAGNAC      151
-## 66    000951  27.63310  47.1667                          IASI      102
-## 67    001009  24.76670  56.2000                        BIRZAI       60
-## 68    001020  23.51670  54.2331                      LAZDIJAI      133
-## 69    001051   7.41670  62.2333                       TAFJORD       15
-## 70    001394  -8.41060  42.8878        SANTIAGO-DE-COMPOSTELA      370
-## 71    001427  17.00000  66.3797                       JACKVIK      430
-## 72    001662   7.33310  46.2167                          SION      482
-## 73    001684  15.36670  44.5500                        GOSPIC      564
-## 74    001686  16.45000  43.1667                          HVAR       20
-## 75    001687  14.98310  44.8167                       ZAVIZAN     1594
-## 76    002006  10.62000  51.8000                       BROCKEN     1142
-## 77    002062  28.63000  44.2200                     CONSTANTA       13
-## 78    002762   8.33080  48.9733                  RHEINSTETTEN      116
-## 79    003919   2.73670  39.5606             PALMA-DE-MALLORCA        8
-## 80    003946  -3.55560  40.4667                MADRID-BARAJAS      609
-## 81    003991   8.65060  50.6008            GIESSEN-WETTENBERG      203
-## 82    003994  13.43670  54.6817                        ARKONA       42
-## 83    004002  10.27670  47.3989                    OBERSTDORF      806
-## 84    004004  12.10310  49.0433                    REGENSBURG      365
+## ......................................................................
 ## 85    005585  13.26000  61.1700                         SALEN      360
 ## 86    007682  25.09250  64.6833          SIIKAJOKI-REVONLAHTI       48
 ##    source
@@ -170,95 +90,18 @@ stationInfo(value)
 ## 4   ECA&D
 ## 5   ECA&D
 ## 6   ECA&D
-## 7   ECA&D
-## 8   ECA&D
-## 9   ECA&D
-## 10  ECA&D
-## 11  ECA&D
-## 12  ECA&D
-## 13  ECA&D
-## 14  ECA&D
-## 15  ECA&D
-## 16  ECA&D
-## 17  ECA&D
-## 18  ECA&D
-## 19  ECA&D
-## 20  ECA&D
-## 21  ECA&D
-## 22  ECA&D
-## 23  ECA&D
-## 24  ECA&D
-## 25  ECA&D
-## 26  ECA&D
-## 27  ECA&D
-## 28  ECA&D
-## 29  ECA&D
-## 30  ECA&D
-## 31  ECA&D
-## 32  ECA&D
-## 33  ECA&D
-## 34  ECA&D
-## 35  ECA&D
-## 36  ECA&D
-## 37  ECA&D
-## 38  ECA&D
-## 39  ECA&D
-## 40  ECA&D
-## 41  ECA&D
-## 42  ECA&D
-## 43  ECA&D
-## 44  ECA&D
-## 45  ECA&D
-## 46  ECA&D
-## 47  ECA&D
-## 48  ECA&D
-## 49  ECA&D
-## 50  ECA&D
-## 51  ECA&D
-## 52  ECA&D
-## 53  ECA&D
-## 54  ECA&D
-## 55  ECA&D
-## 56  ECA&D
-## 57  ECA&D
-## 58  ECA&D
-## 59  ECA&D
-## 60  ECA&D
-## 61  ECA&D
-## 62  ECA&D
-## 63  ECA&D
-## 64  ECA&D
-## 65  ECA&D
-## 66  ECA&D
-## 67  ECA&D
-## 68  ECA&D
-## 69  ECA&D
-## 70  ECA&D
-## 71  ECA&D
-## 72  ECA&D
-## 73  ECA&D
-## 74  ECA&D
-## 75  ECA&D
-## 76  ECA&D
-## 77  ECA&D
-## 78  ECA&D
-## 79  ECA&D
-## 80  ECA&D
-## 81  ECA&D
-## 82  ECA&D
-## 83  ECA&D
-## 84  ECA&D
+## .........
 ## 85  ECA&D
 ## 86  ECA&D
 ```
 
 ### Loading station data
 
-The function `loadStationData` is the interface to acces observational datasets. There are several ways in which observations data can be queried. The most common cases are next presented.
+The function `loadStationData` is the interface to access observational datasets. There are several ways in which observations data can be queried. The most common cases are next presented.
 
 #### Loading station data from station codes
 
-Given the station codes provided by the inventory, it is possible to retrieve a time series for a selected station or several time series for several stations directly by the identification codes. This will load summer temperature data (JJA) for the period 1981-2000 for two stations: San Sebastian-Igueldo and Madrid-Barajas:
+Given the station codes provided by the inventory, it is possible to retrieve the time series for a (several) selected station(s) directly by the identification codes. The following code will load summer temperature data (JJA) for the period 1981-2000 for two stations: San Sebastian-Igueldo (`000234`) and Madrid-Barajas (`003946`):
 
 ```r
 example1 <- loadStationData(dataset = value, 
@@ -368,7 +211,6 @@ str(example3)
 ##   ..$ source    : chr [1:9] "ECA&D" "ECA&D" "ECA&D" "ECA&D" ...
 ```
 
-
 #### Loading all stations
 
 By default, the arguments defining the spatial domain of the query (`lonLim` and `latLim` or `stationID`) are NULL. If none of them is indicated, the function will load all available stations for the time domain selected:
@@ -422,13 +264,11 @@ title("Tmax - JJA (1981-2000)")
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2.png)
 
-###Examples of available station datasets
+### Examples of available station datasets
 
-####GSN 
+#### GCOS Surface Network (GSN) 
 
-The GSN dataset contains data for a ***World*** station network. A subset of the stations with at least the 75% of the data in the period 1979-2012 (374 stations), can be downloaded as follows:
-
-
+The [GSN](https://www.ncdc.noaa.gov/gosic/global-climate-observing-system-gcos/gcos-surface-network-gsn-program-overview) dataset contains data for a ***World*** station network. A subset containing the stations with at least the 75% of the data in the period 1979-2012 (374 stations) can be downloaded as follows:
 
 ```r
 download.file("http://meteo.unican.es/work/loadeR/data/GSN_World.tar.gz", 
@@ -438,7 +278,6 @@ untar("mydirectory/GSN_World.tar.gz", exdir = "mydirectory")
 # Define the path to the data directory
 gsn <- "mydirectory/GSN_World"
 ```
-
 
 ```r
 gsnload <- loadStationData(gsn, var = "tmean")
@@ -461,10 +300,9 @@ world(add=TRUE)
 ___NOTE: The unit for temeparture variables in this dataset is 0.1 ºC. Characteristics of the variables in station data can be checked opening the *Variables.txt* file (see section [3.1. Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html))
 
 
-####VALUE
+#### VALUE
 
-The VALUE ECA&D dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
-
+The [VALUE ECA\&D dataset](http://www.value-cost.eu/data) dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
 
 ```r
 download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
