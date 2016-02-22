@@ -13,3 +13,4 @@
  2. [Creating multi-grids](https://github.com/SantanderMetGroup/loadeR/wiki/Creating multi-grids)
  3. [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/loadeR/wiki/Spatio-temporal subsetting)
  4. [Regridding and temporal aggregation (data collocation)](https://github.com/SantanderMetGroup/loadeR/wiki/Regridding and temporal aggregation (data collocation))
+ 5 [Exporting to netCDF](https://github.com/SantanderMetGroup/loadeR/wiki/Writing to netCDF)
