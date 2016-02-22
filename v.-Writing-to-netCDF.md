@@ -1,0 +1,1 @@
+`loadeR` grids can be easily exported to netCDF file format by means of the extension package `loadeR.2nc` (see the [Installation instructions](https://github.com/SantanderMetGroup/loadeR.2nc)). For an example, see the help of the function `grid2nc` once installed.
