@@ -29,7 +29,7 @@ list.files(dir, pattern = "\\.nc$")
 Before opening and loading the data, it is advisable to get an overview of the variables stored, time and spatial extent, units etc. This is done by the `dataInventory` function, which receives as argument the path to the file containing the data (this can be either a NetCDF or a NcML file) and returns a list defining the name, temporal and spatial ranges, and the main attributes of each variable. Each field of the list corresponds to a variable.
 
 ```r
-di <- dataInventory("mydirectory/NCEP_Iberia/NCEP_pr.nc")
+di <- dataInventory("mydirectory/Iberia_NCEP/NCEP_pr.nc")
 
 ## [2016-02-18 10:59:50] Doing inventory ...
 ## [2016-02-18 10:59:50] Retrieving info for 'pr' (0 vars remaining)
@@ -62,7 +62,7 @@ str(di)
 In this case, the file contains only a variable (Total Precipitation) which name in the file is `pr` that corresponds to the value used for the `var` argument to load the data. In the next example we load the precipitation for the full period and domain:
 
 ```r
-pr <- loadGridData(dataset = "mydirectory/NCEP_Iberia/NCEP_pr.nc", var = "pr")
+pr <- loadGridData(dataset = "mydirectory/Iberia_NCEP/NCEP_pr.nc", var = "pr")
 
 ## [2016-02-18 10:59:51] Defining geo-location parameters
 ## [2016-02-18 10:59:51] Defining time selection parameters
@@ -130,7 +130,7 @@ Imagine that we want to load several variables, or that the NetCDF files in the 
 In order to aggregate the NetCDF files to form a unique dataset (NcML), we can just type:
 
 ```r
-makeAggregatedDataset(source.dir = dir, ncml.file = "mydirectory/NCEP_Iberia/Iberia_NCEP.ncml", verbose = TRUE)
+makeAggregatedDataset(source.dir = dir, ncml.file = "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml", verbose = TRUE)
 
 ## [2015-10-22 13:08:07] Creating dataset from 6 files
 ## [2015-10-22 13:08:07] Scanning file 1 out of 6
