@@ -8,19 +8,19 @@ In the following, an example dataset will be illustrated. This dataset comes fro
 download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz", 
               destfile = "mydirectory/Iberia_NCEP.tar.gz")
 # Extract files from the tar.gz file
-untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
+untar("mydirectory/Iberia_NCEP.tar.gz", exdir = "mydirectory")
 
 ```
 
 ```r
-dir <- "mydirectory/NCEP_Iberia"
+dir <- "mydirectory/Iberia_NCEP"
 ```
 
 
 This new directory contains 6 NetCDF files, each corresponding to a different variable: 
 
 ```r
-list.files (dir, pattern = "\\.nc$")
+list.files(dir, pattern = "\\.nc$")
 
 ## [1] "NCEP_2T.nc"  "NCEP_pr.nc"  "NCEP_Q.nc"   "NCEP_SLP.nc" "NCEP_T.nc"  
 ## [6] "NCEP_Z.nc"
