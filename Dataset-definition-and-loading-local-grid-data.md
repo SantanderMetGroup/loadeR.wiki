@@ -97,7 +97,7 @@ str(pr)
 ##  $ Dates   :List of 2
 ##   ..$ start: chr [1:18262] "1961-01-01 00:00:00 GMT" "1961-01-02 00:00:00 GMT" "1961-01-03 00:00:00 GMT" "1961-01-04 00:00:00 GMT" ...
 ##   ..$ end  : chr [1:18262] "1961-01-01 00:00:00 GMT" "1961-01-02 00:00:00 GMT" "1961-01-03 00:00:00 GMT" "1961-01-04 00:00:00 GMT" ...
-##  - attr(*, "dataset")= chr "/oceano/gmeteo/WORK/WWW/loadeR/data/Iberia_NCEP/NCEP_pr.nc"
+##  - attr(*, "dataset")= chr "mydirectory/Iberia_NCEP/NCEP_pr.nc"
 ```
 
 We can apply an aggregation function to obtain daily (`aggr.d`) or monthly (`aggr.m`) data (a "NOTE" is returned with the aggregation details) from the original data:
