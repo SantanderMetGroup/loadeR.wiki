@@ -103,7 +103,7 @@ str(pr)
 We can apply an aggregation function to obtain daily (`aggr.d`) or monthly (`aggr.m`) data (a "NOTE" is returned with the aggregation details) from the original data:
 
 ```r
-monthlyPr <- loadGridData(dataset = "/oceano/gmeteo/WORK/WWW/loadeR/data/Iberia_NCEP/NCEP_pr.nc", 
+monthlyPr <- loadGridData(dataset = "mydirectory/Iberia_NCEP/NCEP_pr.nc", 
                    var = "pr",
                    aggr.m = "sum")
 
@@ -270,7 +270,7 @@ str(T1000)
 ##  $ Dates   :List of 2
 ##   ..$ start: chr [1:1840] "1981-06-01 00:00:00 GMT" "1981-06-02 00:00:00 GMT" "1981-06-03 00:00:00 GMT" "1981-06-04 00:00:00 GMT" ...
 ##   ..$ end  : chr [1:1840] "1981-06-01 00:00:00 GMT" "1981-06-02 00:00:00 GMT" "1981-06-03 00:00:00 GMT" "1981-06-04 00:00:00 GMT" ...
-##  - attr(*, "dataset")= chr "/oceano/gmeteo/WORK/WWW/loadeR/data/Iberia_NCEP/Iberia_NCEP.ncml"
+##  - attr(*, "dataset")= chr "mydirectory/Iberia_NCEP/Iberia_NCEP.ncml"
 ```
 
 ***
