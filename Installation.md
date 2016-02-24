@@ -13,11 +13,9 @@ devtools::install_github(c("SantanderMetGroup/loadeR.java", "SantanderMetGroup/l
 (3) The `loadeR` package requires Java version 1.7 or higher. In order to detect possible problems in advance, a message with the Java version used by R will be given on `loadeR` start. Check the startup messages and upgrade the Java version if a warning is given (see the information below if you find problems in this step).
 
 ### Installation problems
-Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go.
+Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go. 
 
-#### Problems installing the `rJava` dependency
-
-If Java is installed and adequately configured in your computer, the `rJava` package will be automatically downloaded if not present when installing the `loadeR ` package, as any other package dependency. However, in some cases during the installation an error message of this type may appear:
+In some cases, during the installation of `rJava`, an error message of this type may appear:
 
 `ERROR: configuration failed for package ‘rJava’`
 
@@ -31,20 +29,16 @@ Or for Windows:
 
 `JAVA_HOME=C:\\Program Files (x86)\\Java\jdk1.7.0\\jre`
 
-
 From R, it is possible to check the JAVA_HOME path by typing:
-
 ```{r}
 Sys.getenv("JAVA_HOME")
 ```
 This will return an empty value if this variable is not set. We can manually set it within R using `Sys.setenv`, as follows (for instance a typical Windows path):
-
 ```{r}
 Sys.setenv(JAVA_HOME = "C:\\Program Files (x86)\\Java\jdk1.7.0\\jre")
 ```
 
 or forcing the removal of the current JAVA_HOME:
-
 ```{r}
 Sys.setenv(JAVA_HOME = "")
 ```
