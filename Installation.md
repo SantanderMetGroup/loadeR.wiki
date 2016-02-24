@@ -1,14 +1,16 @@
 ### Introduction
 
-The `loadeR` package relies on the powerful capabilities of the Unidata's [netCDF-Java libraries](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/documentation.htm). A slightly modified version of this open source software (v4.6-SNAPSHOT) is automatically linked when loading the package. This is done by the dependency package [loadeR.java](https://github.com/SantanderMetGroup/loadeR.java), that performs the internal operations to initialize the Java Virtual Machine and the netCDF-Java API. The connection between R and Java is established through the [rJava package](https://cran.r-project.org/web/packages/rJava/index.html), providing a low-level interface to Java from R. Thus, this package is a dependency of `loadeR` that may cause some problems during the installation process (see below).
+The `loadeR` package relies on the powerful capabilities of the Unidata's [netCDF-Java libraries](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/documentation.htm). A slightly modified version of this open source software (v4.6-SNAPSHOT) is automatically linked when loading the package. This is done by the dependency package [loadeR.java](https://github.com/SantanderMetGroup/loadeR.java), that performs the internal operations to initialize the Java Virtual Machine and the netCDF-Java API. The connection between R and Java is established through the [rJava package](https://cran.r-project.org/web/packages/rJava/index.html), providing a low-level interface to Java from R. Thus, this package is a dependency of `loadeR`.
 
 ### Installation
 
-In principle, if your system has java installed (a version >= 1.7x is required), the following command should perform the whole installation without problems (requires the R package `devtools`):
+The first step is installing the `rJava` package available on CRAN, which may cause some problems in some cases (see below).
 
+Then, `loadeR` and the companion `loadeR.java` packages can be installed by (requires the R package `devtools`):
 ```r
 devtools::install_github(c("SantanderMetGroup/loadeR.java", "SantanderMetGroup/loadeR"))
 ```
+The `loadeR` package will have limited functionality (and eventually will raise errors) when using obsolete versions of Java (v < 1.7x). In order to detect possible problems in advance, a message with the autodetected Java version by R will be given on `loadeR` start. Upgrading the Java version in R may also be problematic (see below).
 
 Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go.
 
@@ -83,7 +85,3 @@ As Windows is by default installed for both 32 and 64 bit architectures, conflic
 * As both directories, `C:/Program Files` and `C:/Program Files (x86)` exist, it may happen that R is looking for Java in one of them that does not hold the Java directory with a suitable Java version (see above). Then, it should match the R version we are running.
 * R (and RStudio if used) must work in the same architecture that the Java version. In RStudio, it is possible to set the R version in the Menu Tools --> Global options --> General
 * The right `rJava` version matching the selected architecture should be installed. This can be checked by inspecting the existence of the directory x64 or i386 within the rJava folder created when installing the package, typically in something like `C:/Users/user/Documents/R/win-library/3.2/rJava`.
-
-#### Java version
-
-As indicated before, the `loadeR` package will have limited functionality (and eventually will raise errors) when using obsolete versions of Java (v < 1.7x). In order to detect possible problems in advance, a message with the autodetected Java version by R will be given on `loadeR` start. Old versions will raise a warning.
