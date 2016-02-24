@@ -138,37 +138,42 @@ tx <- loadGridData(dataset = ncep.remote,
 
 In addition to the load options described above, the NCEP/NCAR Reanalysis 1 data (and other datasets) can be also accessed and loaded remotely through the **User Data Gateway (UDG)**, which is the one stop shop for climate data access maintained by the [Santander MetGroup](http://www.meteo.unican.es), providing an easy an homogeneus way to load data from different datasets. Go to section [2.3. Loading data from the User Data Gateway (UDG)](http://meteo.unican.es/work/loadeR/wiki/Rmd_html/MDloadingFromUDG.html) for more information of the available datasets and a worked example.
 
+#### EOBS
+
+The EOBS database can be remotely accessed via OPeNDAP using `loadeR`. The different datasets are available can be accessed [here](http://opendap.knmi.nl/knmi/thredds/e-obs/e-obs-catalog.html)
+
+Example:
+
+```{r}
+library(loadeR)
+# Precipitation dataset URL
+ds <- "http://opendap.knmi.nl/knmi/thredds/dodsC/e-obs_0.25regular/rr_0.25deg_reg_v12.0.nc"
+# Load daily spring precipitation (MAM) for the period 1991-2000 over the Iberian Peninsula:
+precip.MAM <- loadGridData(dataset = ds,
+			   var = "rr",
+			   lonLim = c(-10,3),
+			   latLim = c(36,44),
+			   years = 1991:2000,
+			   season = 3:5)
+```
+```
+## [2016-02-24 16:42:35] Opening connection with remote server...
+## [2016-02-24 16:42:36] Connected successfuly
+## [2016-02-24 16:42:36] Defining geo-location parameters
+## [2016-02-24 16:42:36] Defining time selection parameters
+## [2016-02-24 16:42:36] Retrieving data subset ...
+## [2016-02-24 16:42:43] Done
+```
+
+
+#### The NASA NEX-GDDP Data Server
+
+It provides open online access to different CMIP5 downscaled climate scenarios for the entire globe from the The NASA Earth Exchange Global Daily Downscaled Projections ([NEX-GDDP](https://nex.nasa.gov/nex/projects/1356/)), directly accessible using `loadeR` through the catalogs exposed at the Project's [THREDDS data server](http://dataserver3.nccs.nasa.gov/thredds/catalog/bypass/NEX-GDDP/bcsd/catalog.html). 
+
+See the _Examples_ section in the `loadGridData` help documentation for an example on how to access it.
+```{r}
+help("loadeR::loadGridData")
+```
 ***
 
 [<-- Home page of the Wiki](https://github.com/SantanderMetGroup/loadeR/wiki)
-
-
-```r
-print(sessionInfo())
-
-## R version 3.2.3 (2015-12-10)
-## Platform: x86_64-pc-linux-gnu (64-bit)
-## Running under: Ubuntu 14.04.3 LTS
-## 
-## locale:
-##  [1] LC_CTYPE=en_US.UTF-8          LC_NUMERIC=C                 
-##  [3] LC_TIME=es_ES.UTF-8           LC_COLLATE=en_US.UTF-8       
-##  [5] LC_MONETARY=es_ES.UTF-8       LC_MESSAGES=en_US.UTF-8      
-##  [7] LC_PAPER=es_ES.UTF-8          LC_NAME=es_ES.UTF-8          
-##  [9] LC_ADDRESS=es_ES.UTF-8        LC_TELEPHONE=es_ES.UTF-8     
-## [11] LC_MEASUREMENT=es_ES.UTF-8    LC_IDENTIFICATION=es_ES.UTF-8
-## 
-## attached base packages:
-## [1] stats     graphics  grDevices utils     datasets  methods   base     
-## 
-## other attached packages:
-## [1] loadeR_0.2-0      loadeR.java_1.1-0 rJava_0.9-8      
-## 
-## loaded via a namespace (and not attached):
-##  [1] lattice_0.20-31 digest_0.6.8    bitops_1.0-6    grid_3.2.3     
-##  [5] formatR_1.2     magrittr_1.5    spam_1.3-0      evaluate_0.7   
-##  [9] stringi_0.4-1   sp_1.1-0        akima_0.5-12    rmarkdown_0.6.1
-## [13] tools_3.2.3     stringr_1.0.0   RCurl_1.95-4.7  maps_3.0.2     
-## [17] fields_8.3-6    yaml_2.1.13     abind_1.4-3     htmltools_0.2.6
-## [21] knitr_1.10.5
-```
