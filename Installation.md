@@ -45,7 +45,7 @@ Sys.setenv(JAVA_HOME = "")
 
 After this, it is necessary to run `R CMD javareconf` from a terminal to update the settings (this requires superuser privileges in Linux, or alternatively running `~$ R CMD javareconf -e`).
 
-##### Linux Systems
+#### Linux Systems
 
 A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r)
 
@@ -55,7 +55,7 @@ As a general rule, it is highly recommended to install `rJava` from the terminal
 
 `~$ sudo apt-get install r-cran-rjava` 
 
-##### MacOSX
+#### MacOSX
 
 Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
 
@@ -71,7 +71,7 @@ Some links with further information follow:
 * rJava and OS X: https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 * Java and Rstudio: https://support.rstudio.com/hc/en-us/community/posts/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 
-##### Windows
+#### Windows
 
 As Windows is by default installed for both 32 and 64 bit architectures, conflicts are usual. In order to adequately configure R and Java in Windows, the next steps should be followed:
 
