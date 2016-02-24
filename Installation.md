@@ -4,17 +4,16 @@ The `loadeR` package relies on the powerful capabilities of the Unidata's [netCD
 
 ### Installation
 
-The first step is installing the `rJava` package available on CRAN, which may cause some problems in some cases (see below).
+1. Install the `rJava` package available on CRAN. See the information below if you find problems in this step.
 
-Then, `loadeR` and the companion `loadeR.java` packages can be installed by (requires the R package `devtools`):
+2. Install `loadeR` and the companion `loadeR.java` packages (requires the R package `devtools`):
 ```r
 devtools::install_github(c("SantanderMetGroup/loadeR.java", "SantanderMetGroup/loadeR"))
 ```
-The `loadeR` package will have limited functionality (and eventually will raise errors) when using obsolete versions of Java (v < 1.7x). In order to detect possible problems in advance, a message with the autodetected Java version by R will be given on `loadeR` start. Upgrading the Java version in R may also be problematic (see below).
-
-Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go.
+3. The `loadeR` package requires Java version 1.7 or higher. In order to detect possible problems in advance, a message with the Java version used by R will be given on `loadeR` start. Check the startup messages and upgrade the Java version if a warning is given (see the information below if you find problems in this step).
 
 ### Installation problems
+Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go.
 
 #### Problems installing the `rJava` dependency
 
