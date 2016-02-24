@@ -12,7 +12,7 @@ devtools::install_github(c("SantanderMetGroup/loadeR.java", "SantanderMetGroup/l
 
 We strongly recommend performing the installation directly from the default R GUI, to avoid further problems e.g. with   RStudio. In Linux, system installation is recommended (e.g. in Debian-like systems `sudo apt-get install r-cran-rjava`).
 
-### Installation problems
+### Help for `rJava` installation problems
 Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go. 
 
 In some cases, during the installation of `rJava`, an error message of this type may appear:
