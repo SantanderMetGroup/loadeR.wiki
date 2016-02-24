@@ -1,6 +1,6 @@
 The `loadeR` package relies on the powerful capabilities of the Unidata's [netCDF-Java libraries](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/documentation.htm). A slightly modified version of this open source software (v4.6-SNAPSHOT) is automatically linked when loading the package. This is done by the dependency package [loadeR.java](https://github.com/SantanderMetGroup/loadeR.java), that performs the internal operations to initialize the Java Virtual Machine and the netCDF-Java API. The connection between R and Java is established through the [rJava package](https://cran.r-project.org/web/packages/rJava/index.html), providing a low-level interface to Java from R. Thus, this package is a dependency of `loadeR`.
 
-### Installation
+### Installation steps
 
 (1) Install the `rJava` package available on CRAN. See the information below if you find problems in this step.
 
