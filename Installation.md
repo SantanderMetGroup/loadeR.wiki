@@ -21,21 +21,6 @@ In some cases, during the installation of `rJava`, an error message of this type
 
 This type of error most often appears when R does not find Java support in your system. In other words, R can't figure out where Java is located in your system. In this case, the environment variable JAVA_HOME must be set to point to a specific JRE/JDK, either through the command line or within the R environment (this is detailed in the [R documentation](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Java-support)). 
 
-For instance, a typical setting for ‘x86_64’ Linux is
-
-`JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.51-4.b16.fc21.x86_64/jre`
-
-Similarly, for missing JAVAC, JAVAH and JAR variables, a typical setting would be (Ubuntu 12.04 32bit):
-```
-~$ sudo R CMD javareconf JAVAC = '/usr/lib/jvm/java-7-openjdk-i386/jre/bin/java' JAR = '/usr/bin/jar' JAVAH = '/usr/bin/javah' 
-```
-  This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. 
- Alternatively, in linux systems the problem has been reported to be overcome by using the [http://www.nongnu.org/synaptic/ Synaptic Package Manager] for library installation
-
-Or for Windows:
-
-`JAVA_HOME=C:\\Program Files (x86)\\Java\jdk1.7.0\\jre`
-
 From R, it is possible to check the JAVA_HOME path by typing:
 ```{r}
 Sys.getenv("JAVA_HOME")
@@ -52,6 +37,25 @@ Sys.setenv(JAVA_HOME = "")
 
 After this, it is necessary to run `R CMD javareconf` from a terminal to update the settings (this requires superuser privileges in Linux, or alternatively running `~$ R CMD javareconf -e`).
 
+For instance, a typical setting for ‘x86_64’ Linux is
+
+`JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.51-4.b16.fc21.x86_64/jre`
+
+Similarly, for missing JAVAC, JAVAH and JAR variables, a typical setting would be (Ubuntu 12.04 32bit):
+```
+~$ sudo R CMD javareconf JAVAC = '/usr/lib/jvm/java-7-openjdk-i386/jre/bin/java' JAR = '/usr/bin/jar' JAVAH = '/usr/bin/javah' 
+```
+  This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. 
+ Alternatively, in linux systems the problem has been reported to be overcome by using the [http://www.nongnu.org/synaptic/ Synaptic Package Manager] for library installation
+
+Or for Windows:
+
+`JAVA_HOME=C:\\Program Files (x86)\\Java\jdk1.7.0\\jre`
+
+Or for Mac OSX
+
+`JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_79.jdk/Contents/Home/jre`
+
 #### Linux Systems
 
 A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r)
@@ -64,13 +68,21 @@ As a general rule, it is highly recommended to install `rJava` from the terminal
 
 #### MacOSX
 
-Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
+Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). If the old version (1.6) is loaded by default, try
+`~$ sudo R CMD javareconf` (from the terminal) 
+
+and 
+
+`install.packages('rJava', type='source')` (from R)
+
+This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
 
 `~$ R`
 
- or 
-
-`~$ /Applications/RStudio.app/Contents/MacOS/RStudio`
+Note that the Java version accesible from RStudio and from the R application can be different, and different from the R application directly opened from the terminas (as shown above).  
+```{r}
+Sys.getenv("JAVA_HOME")
+```
 
 Some links with further information follow: 
 
