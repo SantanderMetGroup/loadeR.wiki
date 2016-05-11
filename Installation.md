@@ -26,9 +26,9 @@ For instance, a typical setting for ‘x86_64’ Linux is
 `JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.51-4.b16.fc21.x86_64/jre`
 
 Similarly, for missing JAVAC, JAVAH and JAR variables, a typical setting would be (Ubuntu 12.04 32bit):
-{{{
+```
 ~$ sudo R CMD javareconf JAVAC = '/usr/lib/jvm/java-7-openjdk-i386/jre/bin/java' JAR = '/usr/bin/jar' JAVAH = '/usr/bin/javah' 
-}}}
+```
   This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. 
  Alternatively, in linux systems the problem has been reported to be overcome by using the [http://www.nongnu.org/synaptic/ Synaptic Package Manager] for library installation
 
