@@ -79,6 +79,8 @@ This can be sometimes solves by opening R (or RStudio) from the terminal instead
 
 `~$ R`
 
+`~$ /Applications/RStudio.app/Contents/MacOS/RStudio`
+
 Note that the Java version accesible from RStudio and from the R application can be different, and different from the R application directly opened from the terminas (as shown above).  
 ```{r}
 Sys.getenv("JAVA_HOME")
