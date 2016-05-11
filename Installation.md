@@ -75,7 +75,7 @@ and
 
 `install.packages('rJava', type='source')` (from R)
 
-This can be sometimes solves by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
+This can sometimes solve the problem by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
 
 `~$ R`
 
