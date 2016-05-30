@@ -1,4 +1,4 @@
-The `loadeR` package relies on the powerful capabilities of the Unidata's [netCDF-Java libraries](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/documentation.htm). A slightly modified version of this open source software (v4.6-SNAPSHOT) is included in [loadeR.java](https://github.com/SantanderMetGroup/loadeR.java). The connection between R and Java is established through [rJava](https://cran.r-project.org/web/packages/rJava/index.html). Thus, `loadeR` depends on the packages `loadeR.java` and `rJava`.
+The `loadeR` package relies on the powerful capabilities of the Unidata's [netCDF-Java libraries](http://www.unidata.ucar.edu/software/thredds/current/netcdf-java/documentation.htm). An in-house version of this open source software (v4.6-SNAPSHOT) is currently used by [loadeR.java](https://github.com/SantanderMetGroup/loadeR.java). The connection between R and Java is established through [rJava](https://cran.r-project.org/web/packages/rJava/index.html). Thus, `loadeR` depends on the packages `loadeR.java` and `rJava`.
 
 ### Installation steps
 
