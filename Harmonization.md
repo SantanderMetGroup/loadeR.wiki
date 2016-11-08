@@ -68,9 +68,9 @@ pr <- loadGridData(ncep.local,
 ## [2016-02-17 20:02:41] Done
 ```
 
-### Data loading with the dictionary file (homogeneization)
+### Data loading with the dictionary file (harmonization)
 
-The dictionary file is the tool used in `loadeR` to homogenize the variables according to its vocabulary:
+The dictionary file is the tool used in `loadeR` to harmonize the variables according to its vocabulary:
 
 ```r
 showVocabulary()
