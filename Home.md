@@ -10,5 +10,5 @@
  2. [Accessing and loading station data](https://github.com/SantanderMetGroup/loadeR/wiki/Accessing and loading station data)
  3. [Accessing and loading grid data](https://github.com/SantanderMetGroup/loadeR/wiki/Accessing and loading grid data)
 3. Standard data manipulation
- 1. [Homogeneization](https://github.com/SantanderMetGroup/loadeR/wiki/Homogeneization)
+ 1. [Harmonization](https://github.com/SantanderMetGroup/loadeR/wiki/Harmonization)
  2. [Exporting to netCDF](https://github.com/SantanderMetGroup/loadeR/wiki/Exporting-to-netCDF)
