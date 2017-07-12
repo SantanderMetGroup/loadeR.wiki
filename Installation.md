@@ -48,6 +48,10 @@ Similarly, for missing JAVAC, JAVAH and JAR variables, a typical setting would b
   This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. 
  Alternatively, in linux systems the problem has been reported to be overcome by using the [http://www.nongnu.org/synaptic/ Synaptic Package Manager] for library installation
 
+***
+**NOTE**: On linux systems, some [issues](https://github.com/SantanderMetGroup/loadeR/issues/27#issuecomment-314771479) after java upgrade have been reported. Reboot may be required after java version upgrades.
+***
+
 Or for Windows:
 
 `JAVA_HOME=C:\\Program Files (x86)\\Java\jdk1.7.0\\jre`
