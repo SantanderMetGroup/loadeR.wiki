@@ -11,7 +11,7 @@ For instance, this is a quick overview of the [VALUE ECA\&D dataset](http://www.
 download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.zip", 
               destfile = "mydirectory/VALUE_ECA_86_v2.zip")
 # Data inventory
-value <- "mydirectory/VALUE_ECA_86_v2"
+value <- "mydirectory/VALUE_ECA_86_v2.zip"
 
 ```
 ```r
