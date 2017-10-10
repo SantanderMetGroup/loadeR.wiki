@@ -8,10 +8,8 @@ The `loadeR` package contains the function `dataInventory` for a quick overview 
 For instance, this is a quick overview of the [VALUE ECA\&D dataset](http://www.value-cost.eu/data) using `dataInventory`. This dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
 
 ```r
-download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
-              destfile = "mydirectory/VALUE_ECA_86_v2.tar.gz")
-# Extract files from the tar.gz file
-untar("mydirectory/VALUE_ECA_86_v2.tar.gz", exdir = "mydirectory")
+download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.zip", 
+              destfile = "mydirectory/VALUE_ECA_86_v2.zip")
 # Data inventory
 value <- "mydirectory/VALUE_ECA_86_v2"
 
