@@ -1,4 +1,4 @@
-##loadeR: An R package for climate data access
+**loadeR**: An R package for climate data access (part of the **climate4R bundle**, formed by loadeR, [transformeR](https://github.com/SantanderMetGroup/transformeR/wiki), [downscaleR](https://github.com/SantanderMetGroup/downscaleR) and [visualizeR](https://github.com/SantanderMetGroup/visualizeR)).
 
 1. [Package Installation (and known problems)](https://github.com/SantanderMetGroup/loadeR/wiki/Installation)
 2. [Model Data (reanalysis and climate projections)](https://github.com/SantanderMetGroup/loadeR/wiki/Model-Data-(reanalysis-and-climate-projections))
