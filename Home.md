@@ -9,14 +9,14 @@ This package is part of the **climate4R bundle**, formed by loadeR, [transformeR
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
 1. [Package Installation (and known problems)](https://github.com/SantanderMetGroup/loadeR/wiki/Installation)
-2. [Model Data (reanalysis and climate projections)](https://github.com/SantanderMetGroup/loadeR/wiki/Model-Data-(reanalysis-and-climate-projections))
+2. [Climate Model Data (grids)](https://github.com/SantanderMetGroup/loadeR/wiki/Model-Data-(reanalysis-and-climate-projections))
    1. [Dataset definition and loading local grid data](https://github.com/SantanderMetGroup/loadeR/wiki/Dataset-definition-and-loading-local-grid-data)
    2. [Loading remote grid data](https://github.com/SantanderMetGroup/loadeR/wiki/Loading-remote-grid-data)
    3. [Loading data from the User Data Gateway (UDG)](https://github.com/SantanderMetGroup/loadeR/wiki/Loading-data-from-the-User-Data-Gateway-(UDG))
-3. Observations (station and gridded data)
+3. Observations (stations or grids)
    1. [Standard (ASCII) format for station data](https://github.com/SantanderMetGroup/loadeR/wiki/Standard-(ASCII)-format-for-station-data)
    2. [Accessing and loading station data](https://github.com/SantanderMetGroup/loadeR/wiki/Accessing-and-loading-station-data)
-   3. [Accessing and loading grid data](https://github.com/SantanderMetGroup/loadeR/wiki/Accessing-and-loading-grid-data)
-4. Standard data manipulation
+   3. [Accessing and loading gridded data](https://github.com/SantanderMetGroup/loadeR/wiki/Accessing-and-loading-grid-data)
+4. Data manipulation
    1. [Harmonization](https://github.com/SantanderMetGroup/loadeR/wiki/Harmonization)
    2. [Exporting to netCDF](https://github.com/SantanderMetGroup/loadeR/wiki/Exporting-to-netCDF)
