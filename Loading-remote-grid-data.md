@@ -144,7 +144,7 @@ The EOBS database can be remotely accessed via OPeNDAP using `loadeR`. The diffe
 
 Example:
 
-```{r}
+```r
 library(loadeR)
 # Precipitation dataset URL
 ds <- "http://opendap.knmi.nl/knmi/thredds/dodsC/e-obs_0.25regular/rr_0.25deg_reg_v12.0.nc"
@@ -171,7 +171,7 @@ precip.MAM <- loadGridData(dataset = ds,
 It provides open online access to different CMIP5 downscaled climate scenarios for the entire globe from the The NASA Earth Exchange Global Daily Downscaled Projections ([NEX-GDDP](https://nex.nasa.gov/nex/projects/1356/)), directly accessible using `loadeR` through the catalogs exposed at the Project's [THREDDS data server](http://dataserver3.nccs.nasa.gov/thredds/catalog/bypass/NEX-GDDP/bcsd/catalog.html). 
 
 See the _Examples_ section in the `loadGridData` help documentation for an example on how to access it.
-```{r}
+```r
 help("loadeR::loadGridData")
 ```
 ***
