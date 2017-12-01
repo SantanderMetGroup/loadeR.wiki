@@ -320,11 +320,14 @@ spatialPlot(climatology(valueload), backdrop.theme = "coastline", colorkey = T)
 
 
 ```{r}
-print(sessionInfo())
-
-## R version 3.2.3 (2015-12-10)
+## print(sessionInfo())
+## R version 3.4.0 (2017-04-21)
 ## Platform: x86_64-pc-linux-gnu (64-bit)
-## Running under: Ubuntu 14.04.3 LTS
+## Running under: Ubuntu 14.04.5 LTS
+## 
+## Matrix products: default
+## BLAS: /usr/lib/libblas/libblas.so.3.0
+## LAPACK: /usr/lib/lapack/liblapack.so.3.0
 ## 
 ## locale:
 ##  [1] LC_CTYPE=en_US.UTF-8          LC_NUMERIC=C                 
@@ -335,24 +338,22 @@ print(sessionInfo())
 ## [11] LC_MEASUREMENT=es_ES.UTF-8    LC_IDENTIFICATION=es_ES.UTF-8
 ## 
 ## attached base packages:
-## [1] grid      stats     graphics  grDevices utils     datasets  methods  
-## [8] base     
+## [1] grid      stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-## [1] downscaleR_0.9-0      downscaleR.java_1.1-0 fields_8.3-6         
-## [4] maps_3.0.2            spam_1.3-0            loadeR_0.2-0         
-## [7] loadeR.java_1.1-0     rJava_0.9-8          
+## [1] visualizeR_1.0.0  sm_2.2-5.4        fields_9.0        maps_3.2.0       
+## [5] spam_1.4-0        transformeR_1.1.2 rJava_0.9-8      
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] Rcpp_0.12.0       knitr_1.10.5      magrittr_1.5     
-##  [4] MASS_7.3-44       munsell_0.4.2     evd_2.3-0        
-##  [7] colorspace_1.2-6  lattice_0.20-31   plyr_1.8.3       
-## [10] stringr_1.0.0     CircStats_0.2-4   tools_3.2.3      
-## [13] parallel_3.2.3    nnet_7.3-11       dtw_1.17-1       
-## [16] htmltools_0.2.6   abind_1.4-3       yaml_2.1.13      
-## [19] digest_0.6.8      akima_0.5-12      formatR_1.2      
-## [22] bitops_1.0-6      RCurl_1.95-4.7    evaluate_0.7     
-## [25] rmarkdown_0.6.1   sp_1.1-0          proxy_0.4-15     
-## [28] stringi_0.4-1     scales_0.2.5      boot_1.3-17      
-## [31] verification_1.42
+##  [1] Rcpp_0.12.11            loadeR.java_1.1-0       plyr_1.8.4             
+##  [4] loadeR_1.2.0            compiler_3.4.0          RColorBrewer_1.1-2     
+##  [7] bitops_1.0-6            tools_3.4.0             boot_1.3-17            
+## [10] vioplot_0.2             lattice_0.20-35         Matrix_1.2-7.1         
+## [13] parallel_3.4.0          akima_0.6-2             padr_0.3.0             
+## [16] raster_2.5-8            mapplots_1.5            data.table_1.10.4      
+## [19] dtw_1.18-1              SpecsVerification_0.5-2 sp_1.2-5               
+## [22] latticeExtra_0.6-28     magrittr_1.5            scales_0.4.1           
+## [25] CircStats_0.2-4         MASS_7.3-44             abind_1.4-5            
+## [28] colorspace_1.3-2        proxy_0.4-17            munsell_0.4.3          
+## [31] RCurl_1.95-4.8          verification_1.42       RcppEigen_0.3.3.3.0   
 ```
