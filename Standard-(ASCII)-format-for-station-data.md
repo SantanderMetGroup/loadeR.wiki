@@ -11,6 +11,13 @@ di <- dataInventory(dataset = value)
 
 ___NOTE___: To see examples of available station data go to section [3.2. Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingLoadingStationData.html).
 
+In order to explore data formats in detail, next the "VALUE_ECA_86_v2.zip" is decompressed:
+
+```r
+valuefiles <- tempdir()
+unzip(value, exdir = valuefiles)
+```
+
 Station data and metadata are stored as a collection of csv files strictly following this structure:
 
 ### stations.txt
@@ -18,7 +25,7 @@ Station data and metadata are stored as a collection of csv files strictly follo
 This file contains the information regarding the weather stations. The first three columns are the minimum information required for defining an station dataset, so these are compulsory. The remaining data (altitude and source in this case) are an example of optional metadata than can be additionally included in this file. The datasets can have as many metadata as one may want, but columns `station_id`, `longitude` and `latitude` are mandatory, and their names must match exactly the ones shown in this example. 
 
 ```r
-head(read.table("mydirectory/VALUE_ECA_86_v2/stations.txt", header = TRUE))
+head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/stations.txt"), sep = ",", header = TRUE))
 
 ##   station_id,      name, longitude,  latitude, altitude, source
 ## 1     000012,      GRAZ, 15.450000, 47.083100,      366,  ECA&D
@@ -32,7 +39,7 @@ head(read.table("mydirectory/VALUE_ECA_86_v2/stations.txt", header = TRUE))
 This file contains the information regarding the variables contained in the dataset, including their identification (`variable`), description (`name`), units of measure (`unit`), the code used to identify missing data (`missing_code`) and other info that can be optionally included (e.g. `type`).
 
 ```r
-head(read.table("mydirectory/VALUE_ECA_86_v2/variables.txt", header = TRUE))
+head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/variables.txt"), sep = ",", header = TRUE))
 
 ##   variable_id,                                        name, unit, missing_code,        type
 ## 1      precip, Total_precipitation_accumulated_in_24_hours,   mm,          NaN, observation
@@ -47,7 +54,7 @@ Variables are stored separately in text files named as indicated by the **variab
 This is a (truncated) example file for the minimum daily temperature data of this dataset:
 
 ```r
-head(read.table("mydirectory/VALUE_ECA_86_v2/tmin.txt", header = TRUE))
+head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/tmin.txt"), sep = ",", header = TRUE))
 
 ##   YYYYMMDD, X000012, X000013, X000014, X000015, X000016, X000017, X000021,
 ## 1 19610101,    -4.7,    -4.8,    -5.2,   -13.7,    -1.7,     1.2,    -1.4,
