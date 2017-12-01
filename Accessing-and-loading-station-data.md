@@ -267,12 +267,9 @@ title("Tmax - JJA (1981-2000)")
 The [GSN](https://www.ncdc.noaa.gov/gosic/global-climate-observing-system-gcos/gcos-surface-network-gsn-program-overview) dataset contains data for a ***World*** station network. A subset containing the stations with at least the 75% of the data in the period 1979-2012 (374 stations) can be downloaded as follows:
 
 ```r
-download.file("http://meteo.unican.es/work/loadeR/data/GSN_World.tar.gz", 
-              destfile = "mydirectory/GSN_World.tar.gz")
-# Extract files
-untar("mydirectory/GSN_World.tar.gz", exdir = "mydirectory")
-# Define the path to the data directory
-gsn <- "mydirectory/GSN_World"
+gsn <- tempfile(fileext = "zip")
+download.file("http://meteo.unican.es/work/loadeR/data/GSN_World.zip", 
+              destfile = gsn)
 ```
 
 ```r
