@@ -283,14 +283,10 @@ gsnload <- loadStationData(gsn, var = "tmean")
 ## [2016-02-18 11:06:10] Done.
 ```
 ```r
-library(downscaleR)
-x <- getCoordinates(gsnload)$x
-y <- getCoordinates(gsnload)$y
-plot(x,y, pch = 10, col = "blue")
-library(fields)
-world(add=TRUE)
+library(visualizeR)
+spatialPlot(climatology(gsnload), backdrop.theme = "coastline", colorkey = T)
 ```
-![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations3.png)
+![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations3new.png)
 
 
 ___NOTE: The unit for temeparture variables in this dataset is 0.1 ºC. Characteristics of the variables in station data can be checked opening the *Variables.txt* file (see section [3.1. Standard (ASCII) format for station data](http://meteo.unican.es/work/downscaler/wiki/Rmd_html/OformatStationData.html))
