@@ -294,12 +294,9 @@ ___NOTE: The unit for temeparture variables in this dataset is 0.1 ºC. Characte
 The [VALUE ECA\&D](http://www.value-cost.eu/data) dataset contains weather data of 86 stations spread over ***Europe***, and is available for download:
 
 ```r
-download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
-              destfile = "mydirectory/VALUE_ECA_86_v2.tar.gz")
-# Extract files from the tar.gz file
-untar("mydirectory/VALUE_ECA_86_v2.tar.gz", exdir = "mydirectory")
-# Data inventory
-value <- "mydirectory/VALUE_ECA_86_v2"
+value <- tempfile(fileext = ".zip")
+download.file("www.value-cost.eu/sites/default/files/VALUE_ECA_86_v2.zip", 
+              destfile = value)
 ```
 
 ```r
@@ -310,15 +307,11 @@ valueload <- loadStationData(value, var = "tmean")
 ## [2016-02-18 11:06:12] Done.
 ```
 ```r
-library(downscaleR)
-x <- getCoordinates(valueload)$x
-y <- getCoordinates(valueload)$y
-plot(x,y, pch = 10, col = "blue")
-library(fields)
-world(add=TRUE)
+library(visualizeR)
+spatialPlot(climatology(valueload), backdrop.theme = "coastline", colorkey = T)
 ```
 
-![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations4.png)
+![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations4new.png)
 
 
 ***
