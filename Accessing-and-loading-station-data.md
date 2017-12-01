@@ -260,6 +260,13 @@ title("Tmax - JJA (1981-2000)")
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2.png)
 
+```r
+library(visualizeR)
+spatialPlot(climatology(example3), backdrop.theme = "countries", colorkey = T)
+```
+
+![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2spatial.png)
+
 ### Examples of available station datasets
 
 #### GCOS Surface Network (GSN) 
