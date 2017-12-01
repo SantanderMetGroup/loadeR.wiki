@@ -2,7 +2,7 @@
 
 _Bedia, J., Iturbide, M., Herrera, S. and Gutiérrez, J.M._
 
-**loadeR** is an R package for climate data access in a user-transparent way building on NetCDF Java. It allows loading either local or remote data (from OPeNDAP servers) and is fully integrated with the User Data Gateway ([UDG](http://www.meteo.unican.es/udg-wiki)). This package has been conceived to work in the framework of both seasonal forecasting and climate change studies. Thus, it considers ensemble members as a basic dimension of the two main data structures (_grid_ and _station_). Moreover, loadeR is enhanced by [loadeR.ECOMS](https://github.com/SantanderMetGroup/loadeR.ECOMS) package which allows to remotely access harmonized data from several state-of-the-art seasonal forecasting databases stored at the [ECOMS-UDG](http://meteo.unican.es/ecoms-udg).
+**loadeR** is an R package for climate data access building on NetCDF Java. It allows loading  local or remote data (from OPeNDAP servers) and is fully integrated with the User Data Gateway ([UDG](http://www.meteo.unican.es/udg-wiki)). This package has been conceived to work in the framework of both seasonal forecasting and climate change studies. Thus, it considers ensemble members as a basic dimension of the two main data structures (grid and station). 
 
 This package is part of the [climate4R bundle](http://www.meteo.unican.es/climate4r), formed by `loadeR`, `transformeR`, `downscaleR` and `visualizeR`.
 
