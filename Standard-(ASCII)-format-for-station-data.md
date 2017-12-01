@@ -2,12 +2,11 @@
 Weather station data are most often stored in the form of text/csv files instead NetCDF. In the following, we describe the standard format for observational datasets considered in `loadeR`, which is the same defined within the [COST Action VALUE](http://www.value-cost.eu/). Then, the [VALUE ECA\&D dataset](http://www.value-cost.eu/data) is going to be used as example, which contains weather data of 86 stations spread over Europe, and is available for download:
 
 ```r
-download.file("http://meteo.unican.es/work/loadeR/data/VALUE_ECA_86_v2.tar.gz", 
-              destfile = "mydirectory/VALUE_ECA_86_v2.tar.gz")
-# Extract files from the tar.gz file
-untar("mydirectory/VALUE_ECA_86_v2.tar.gz", exdir = "mydirectory")
+value <- tempfile(fileext = ".zip")
+download.file("www.value-cost.eu/sites/default/files/VALUE_ECA_86_v2.zip", 
+              destfile = value)
 # Data inventory
-value <- "mydirectory/VALUE_ECA_86_v2"
+di <- dataInventory(dataset = value)
 ```
 
 ___NOTE___: To see examples of available station data go to section [3.2. Accessing and loading station data](http://meteo.unican.es/work/loadeR/wiki/html/OaccessingLoadingStationData.html).
