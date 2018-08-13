@@ -70,6 +70,30 @@ As a general rule, it is highly recommended to install `rJava` from the terminal
 
 `~$ sudo apt-get install r-cran-rjava` 
 
+***
+**NOTE**: the `r-cran-rjava` approach above is no longer available since R 3.5.x
+***
+
+
+##### Error in finding the `libjvm.so`
+
+This error reads something like:
+
+```
+libjvm.so: cannot open shared object file: No such file or directory
+```
+
+at the end of a non-zero exit status attempt to install `rJava`. In this case, it is necessary to explicitly indicate the appropriate LD_LIBRARY_PATH, that should read something like:
+
+```
+~$ export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-oracle/lib/amd64:/usr/lib/jvm/java-8-oracle/jre/lib/amd64/server
+~$ sudo R CMD javareconf 
+```
+
+, adapted to the particular java version you are using. More information in [this issue](https://askubuntu.com/questions/584529/libjvm-so-cannot-open-shared-object-file-no-such-file-or-directory) in the Ubuntu forum.
+
+
+
 #### MacOSX
 
 Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). If the old version (1.6) is loaded by default, try
