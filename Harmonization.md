@@ -127,22 +127,22 @@ When loading data with function `loadGridData`, the particular variables of each
 
 Next, we illustrate a simple example of the use of the dictionary file. 
 
-The standard variable name for the total precipitation is "tp".
+The standard variable name for the total precipitation is "pr".
 
 ```r
-pr2 <- loadGridData(ncep.local, var = "tp", dictionary = TRUE)
+pr2 <- loadGridData(ncep.local, var = "pr", dictionary = TRUE)
 
-## [2016-02-17 20:02:41] Defining homogeneization parameters for variable "tp"
+## [2016-02-17 20:02:41] Defining homogeneization parameters for variable "pr"
 ## [2016-02-17 20:02:41] Defining geo-location parameters
 ## [2016-02-17 20:02:41] Defining time selection parameters
 ## [2016-02-17 20:02:41] Retrieving data subset ...
 ## [2016-02-17 20:02:42] Done
 ```
 
-The NCEP dataset uses the variable name "pr" for precipitation, thus, if we use the standard name "tp" to load the data without a dictionary, function `loadGridData` will return an error:
+The NCEP dataset uses the variable name "pr" for precipitation, thus, if we use the standard name "pr" to load the data without a dictionary, function `loadGridData` will return an error:
 
 ```r
-pr3 <- loadGridData(ncep.local, var = "tp", dictionary = FALSE)
+pr3 <- loadGridData(ncep.local, var = "pr", dictionary = FALSE)
 # Returns the error message:
 ## Error in loadGridData("mydirectory/NCEP_Iberia/Iberia_NCEP.ncml",  : 
 ##  Variable requested not found
@@ -151,7 +151,7 @@ pr3 <- loadGridData(ncep.local, var = "tp", dictionary = FALSE)
 
 #### Variable units
 
-Another useful operation maid by means of the dictionary is the unit transformation. Since the standard units for "tp" are millimetres, in this example, the dictionary also transforms meters into millimetres. This is done by the scaling factor that is set in the dictionary file (in this case 1000). We realize about the transformation comparing the structures of the objects created above: pr (without dictionary) and pr2 (with dictionary).
+Another useful operation maid by means of the dictionary is the unit transformation. Since the standard units for "pr" are millimeters, in this example, the dictionary also transforms meters into millimeters. This is done by the scaling factor that is set in the dictionary file (in this case 1000). We realize about the transformation comparing the structures of the objects created above: pr (without dictionary) and pr2 (with dictionary).
 
 ```r
 str(pr[1:2])
@@ -186,13 +186,17 @@ str(pr2[1:2])
 ##  $ Data    : num [1:18262, 1:6, 1:9] 0.2284 0 0 0 0.0308 ...
 ##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
 ```
+***
+NOTE: more advanced features for unit handling and conversion after data loading are available through the climate4R package [`convertR`](https://github.com/SantanderMetGroup/convertR)
+***
+
 
 #### Other parameters 
 
 As you can see in the example, there are other parameters which define the temporal characteristics of the data or if a more sophisticated operations are needed to obtain the final data according to the vocabulary.
 
 * **time_step**: time scale of the data.
-* **lower_time_bound** and **upper_time_bound**: temporal range of the data.
+* **lower_time_bound** and **upper_time_bound**: temporal range of the data. These parameters indicate the lower and upper bound of the time interval for which the data are representative. For instance, instantaneous variables will have identical lower/upper bounds, while a value that is representative of a daily value (e.g., total accumulated precipitation in 24 h), will have the corresponding lower/upper bounds for which the value apply.
 * **aggr_fun**: temporal aggregation of the data (e.g. max/mean in case of maximum/mean temperature).
 * **deaccum**: in case of cumulative variables (e.g. precipitation) sometimes to obtain the data associated to a particular period it is needed to subtract two consecutive data (deaccumulate). This case are considered with this parameter when it is activated (deaccum=`1`).
 
