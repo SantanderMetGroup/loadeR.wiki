@@ -73,7 +73,7 @@ pr <- loadGridData(ncep.local,
 The dictionary file is the tool used in `loadeR` to harmonize the variables according to its vocabulary:
 
 ```r
-showVocabulary()
+C4R.vocabulary()
 
 ##    identifier                           standard_name           units
 ## 1        hurs               2-meter relative humidity               %
