@@ -193,7 +193,7 @@ NOTE: more advanced features for unit handling and conversion after data loading
 
 #### Other parameters 
 
-As you can see in the example, there are other parameters which define the temporal characteristics of the data or if a more sophisticated operations are needed to obtain the final data according to the vocabulary.
+As shown in the example, there are other parameters which define the temporal characteristics of the data and other conversion operations needed to obtain the final data according to the user's needs. The following parameters need to be included in the *.dic* file:
 
 * **identifier**: this is the name of the standard variable, as defined in the vocabulary
 * **short_name**: this is the name with which the original variable has been coded in the dataset 
@@ -206,6 +206,8 @@ As you can see in the example, there are other parameters which define the tempo
 * **deaccum**: This is a logical flag (0 = FALSE, 1= TRUE), which indicates if the variable should be de-accumulated at each time step. Typically applied to precipitation in some forecast datasets.
 * **derived**: this value is internally used by the loading functions to know if the variable is derived from any other variable(s) or can be directly read from the dataset.
 * **interface**: this is a internal value used by the loading functions.
+
+Note that all the fields above need to be included in the dictionary file. Their ordering is not important, as long as their names are preserved.
 
 ***
 
