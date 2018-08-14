@@ -199,6 +199,12 @@ As you can see in the example, there are other parameters which define the tempo
 * **lower_time_bound** and **upper_time_bound**: temporal range of the data. These parameters indicate the lower and upper bound of the time interval for which the data are representative. For instance, instantaneous variables will have identical lower/upper bounds, while a value that is representative of a daily amount (e.g., total accumulated precipitation in 24 h, or mean daily temperature), will have the corresponding lower/upper bounds for which the value apply (e.g. from 00:00 of day 1 to 00:00 of day 2), being the value closed by the left and open by the right.
 * **aggr_fun**: temporal aggregation of the data (e.g. max/mean in case of maximum/mean temperature).
 * **deaccum**: in case of cumulative variables (e.g. precipitation) sometimes to obtain the data associated to a particular period it is needed to subtract two consecutive data (deaccumulate). This case are considered with this parameter when it is activated (deaccum=`1`).
+* **cell_method**: function of time aggregation between the lower and upper time bound. For instance, its value is "none" for instantaneous variables, "mean" for mean daily temperatures or "sum" for daily precipitation values. See the example below.
+ * **offset**: constant summed to the original variable for units conversion (e.g.: offset = -273.15 for conversion from Kelvin to Celsius)
+* **scale**: scale factor applied to the original variable for units conversion (e.g.: scale = 0.001 for conversion from m to mm)
+* **deaccum**: This is a logical flag (0 = FALSE, 1= TRUE), which indicates if the variable should be de-accumulated at each time step. Typically applied to precipitation in some forecast datasets.
+* **derived**: this value is internally used by the loading functions to know if the variable is derived from any other variable(s) or can be directly read from the dataset.
+* **interface**: this is a internal value used by the loading functions.
 
 ***
 
