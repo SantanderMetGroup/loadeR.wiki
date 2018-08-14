@@ -197,7 +197,7 @@ As you can see in the example, there are other parameters which define the tempo
 
 * **identifier**: this is the name of the standard variable, as defined in the vocabulary
 * **short_name**: this is the name with which the original variable has been coded in the dataset 
-* **time_step**: time scale of the data.
+* **time_step**: time scale of the data. For instance, 24h (for daily data), 3h ...
 * **lower_time_bound** and **upper_time_bound**: temporal range of the data. These parameters indicate the lower and upper bound of the time interval for which the data are representative. For instance, instantaneous variables will have identical lower/upper bounds, while a value that is representative of a daily amount (e.g., total accumulated precipitation in 24 h, or mean daily temperature), will have the corresponding lower/upper bounds for which the value apply (e.g. from 00:00 of day 1 to 00:00 of day 2), being the value closed by the left and open by the right.
 * **aggr_fun**: temporal aggregation of the data (e.g. max/mean in case of maximum/mean temperature).
 * **deaccum**: in case of cumulative variables (e.g. precipitation) sometimes to obtain the data associated to a particular period it is needed to subtract two consecutive data (deaccumulate). This case are considered with this parameter when it is activated (deaccum=`1`).
