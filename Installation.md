@@ -2,7 +2,7 @@ The `loadeR` package relies on the powerful capabilities of the Unidata's [netCD
 
 ### Installation steps
 
-(1) Install the `rJava` package available on CRAN. This installation can be troublesome (it depends on the correct configuration of Java paths in R). You can check the available Java version for an R session by **`Sys.getenv("JAVA_HOME")`: Make sure that the output is the path for a installed Java version 1.7 or higher before you install rJava.** Note that the result can be different for R and RStudio, and also if you open the applications directly from the terminal; see the information below if you find problems in this step.
+(1) Install the `rJava` package available on CRAN. This installation can be troublesome (it depends on the correct configuration of Java paths in R). You can check the available Java version for an R session by **`Sys.getenv("JAVA_HOME")`: Make sure that the output is the path for a Java version 1.7 or higher before you install rJava.** Note that the default configuration can be different for R and RStudio, and also if you open the applications directly from the terminal; see the information below if you find problems in this step (both the general and OS specific).
 
 (2) Install `loadeR` and the companion `loadeR.java` packages (requires the R package `devtools`):
 ```r
