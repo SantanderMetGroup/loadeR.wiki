@@ -10,7 +10,7 @@ devtools::install_github(c("SantanderMetGroup/loadeR.java", "SantanderMetGroup/l
 ```
 (3) The `loadeR` package requires Java version 1.7 or higher. In order to detect possible problems in advance, a message with the Java version used by R will be given on `loadeR` start. Check the startup messages and upgrade the Java version if a warning is given (see the information below if you find problems in this step).
 
-We strongly recommend performing the installation directly from the default R GUI, to avoid further problems e.g. with   RStudio. In Linux, system installation is recommended (e.g. in Debian-like systems `sudo apt-get install r-cran-rjava`).
+**We strongly recommend performing the installation directly from the default R GUI, to avoid further problems e.g. with   RStudio.** In Linux, system installation is recommended (e.g. in Debian-like systems `sudo apt-get install r-cran-rjava`).
 
 ### Help for `rJava` installation problems
 Because an adequate configuration of R and Java can be troublesome, as reported by some users, this section gives some basic information on how to proceed when things do not work fine on the first go. 
