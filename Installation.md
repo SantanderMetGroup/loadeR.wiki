@@ -25,40 +25,17 @@ From R, it is possible to check the JAVA_HOME path by typing:
 ```{r}
 Sys.getenv("JAVA_HOME")
 ```
-This will return an empty value if this variable is not set. We can manually set it within R using `Sys.setenv`, as follows (for instance a typical Windows path):
+This will return an empty value if this variable is not set. We can manually set it within R using `Sys.setenv`. Typical settings for Linux, windows and MacOSX follow:
 ```{r}
-Sys.setenv(JAVA_HOME = "C:\\Program Files (x86)\\Java\jdk1.7.0\\jre")
+Sys.setenv(JAVA_HOME = "JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.51-4.b16.fc21.x86_64/jre")  #Linux
+Sys.setenv(JAVA_HOME="C:\\Program Files (x86)\\Java\jdk1.7.0\\jre")  #Windows
+Sys.setenv(JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.7.0_79.jdk/Contents/Home/jre") #MacOSx
 ```
+After this, it is necessary to run `R CMD javareconf` from a terminal to update the settings (this requires superuser privileges, or alternatively running `~$ R CMD javareconf -e`).
 
-or forcing the removal of the current JAVA_HOME:
-```{r}
-Sys.setenv(JAVA_HOME = "")
-```
+This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. Alternatively, in linux systems the problem has been reported to be overcome by using the [http://www.nongnu.org/synaptic/ Synaptic Package Manager] for library installation
 
-After this, it is necessary to run `R CMD javareconf` from a terminal to update the settings (this requires superuser privileges in Linux, or alternatively running `~$ R CMD javareconf -e`).
-
-For instance, a typical setting for ‘x86_64’ Linux is
-
-`JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.51-4.b16.fc21.x86_64/jre`
-
-Similarly, for missing JAVAC, JAVAH and JAR variables, a typical setting would be (Ubuntu 12.04 32bit):
-```
-~$ sudo R CMD javareconf JAVAC = '/usr/lib/jvm/java-7-openjdk-i386/jre/bin/java' JAR = '/usr/bin/jar' JAVAH = '/usr/bin/javah' 
-```
-  This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. 
- Alternatively, in linux systems the problem has been reported to be overcome by using the [http://www.nongnu.org/synaptic/ Synaptic Package Manager] for library installation
-
-***
 **NOTE**: On linux systems, some [issues](https://github.com/SantanderMetGroup/loadeR/issues/27#issuecomment-314771479) after java upgrade have been reported. Reboot may be required after java version upgrades.
-***
-
-Or for Windows:
-
-`JAVA_HOME=C:\\Program Files (x86)\\Java\jdk1.7.0\\jre`
-
-Or for Mac OSX
-
-`JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_79.jdk/Contents/Home/jre`
 
 #### Linux Systems
 
