@@ -37,7 +37,7 @@ This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rja
 
 **NOTE**: On linux systems, some [issues](https://github.com/SantanderMetGroup/loadeR/issues/27#issuecomment-314771479) after java upgrade have been reported. Reboot may be required after java version upgrades.
 
-#### Linux Systems
+### Specific help for Linux Systems
 
 A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r)
 
@@ -71,7 +71,7 @@ at the end of a non-zero exit status attempt to install `rJava`. In this case, i
 
 
 
-#### MacOSX
+### Specific help for MacOSX
 
 Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). If the old version (1.6) is loaded by default, try
 `~$ sudo R CMD javareconf` (from the terminal) 
@@ -97,7 +97,7 @@ Some links with further information follow:
 * rJava and OS X: https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 * Java and Rstudio: https://support.rstudio.com/hc/en-us/community/posts/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X
 
-#### Windows
+### Specific help for Windows
 
 As Windows is by default installed for both 32 and 64 bit architectures, conflicts are usual. In order to adequately configure R and Java in Windows, the next steps should be followed:
 
