@@ -2,7 +2,7 @@ The `loadeR` package relies on the powerful capabilities of the Unidata's [netCD
 
 ### Installation steps
 
-(1) Install the `rJava` package available on CRAN. See the information below if you find problems in this step.
+(1) Install the `rJava` package available on CRAN. This installation can be troublesome (it depends on the correct configuration of Java access/paths in R). You can check the available Java version for an R session by **`Sys.getenv("JAVA_HOME")`: Make sure that the output is a path for a installed Java version 1.7 or higher before you install rJava. **Note that the result can be different for R and RStudio, and also if you open the applications directly from the terminal; see the information below if you find problems in this step.
 
 (2) Install `loadeR` and the companion `loadeR.java` packages (requires the R package `devtools`):
 ```r
@@ -33,24 +33,14 @@ Sys.setenv(JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.7.0_79.jdk/Contents
 ```
 After this, it is necessary to run `R CMD javareconf` from a terminal to update the settings (this requires superuser privileges, or alternatively running `~$ R CMD javareconf -e`).
 
-This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. Alternatively, in linux systems the problem has been reported to be overcome by using the [http://www.nongnu.org/synaptic/ Synaptic Package Manager] for library installation
-
-**NOTE**: On linux systems, some [issues](https://github.com/SantanderMetGroup/loadeR/issues/27#issuecomment-314771479) after java upgrade have been reported. Reboot may be required after java version upgrades.
+This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. 
 
 ### Specific help for Linux Systems
-
-A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r)
-
+On linux systems, some [issues](https://github.com/SantanderMetGroup/loadeR/issues/27#issuecomment-314771479) after java upgrade have been reported. Reboot may be required after java version upgrades.
+A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r).
 Help on `rJava` package installation is given [here](http://stackoverflow.com/questions/2170043/r-apt-get-install-r-cran-foo-vs-install-packagesfoo/2170103#2170103)
 
-As a general rule, it is highly recommended to install `rJava` from the terminal, for instance using apt-get install or similar (instructions for different Linux distributions can be seen in [this link](https://cran.r-project.org/bin/linux/)):
-
-`~$ sudo apt-get install r-cran-rjava` 
-
-***
-**NOTE**: the `r-cran-rjava` approach above is no longer available since R 3.5.x
-***
-
+As a general rule, it is highly recommended to install `rJava` from the terminal, for instance using apt-get install or similar.
 
 ##### Error in finding the `libjvm.so`
 
@@ -66,30 +56,24 @@ at the end of a non-zero exit status attempt to install `rJava`. In this case, i
 ~$ export LD_LIBRARY_PATH=/usr/lib/jvm/java-8-oracle/lib/amd64:/usr/lib/jvm/java-8-oracle/jre/lib/amd64/server
 ~$ sudo R CMD javareconf 
 ```
-
 , adapted to the particular java version you are using. More information in [this issue](https://askubuntu.com/questions/584529/libjvm-so-cannot-open-shared-object-file-no-such-file-or-directory) in the Ubuntu forum.
 
-
-
 ### Specific help for MacOSX
-
-Mac OS X comes with a preinstalled old Java version (1.6). In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). If the old version (1.6) is loaded by default, try
-`~$ sudo R CMD javareconf` (from the terminal) 
-
-and 
-
-`install.packages('rJava', type='source')` (from R)
-
-This can sometimes solve the problem by opening R (or RStudio) from the terminal instead of directly clicking on the application icon 
+It is strongly recommended to run R (or RStudio) from the terminal instead of directly clicking on the application icon 
 
 `~$ R`
 
 `~$ /Applications/RStudio.app/Contents/MacOS/RStudio`
 
-Note that the Java version accesible from RStudio and from the R application can be different, and different from the R application directly opened from the terminas (as shown above).  
+Note that the Java version accesible from RStudio and from the R application can be different, and different from the R application directly opened from the terminas (as shown above). So, first of all make sure that Java is accesible from the R session: 
 ```{r}
 Sys.getenv("JAVA_HOME")
 ```
+
+Mac OS X comes with a preinstalled Java version. In this case, even if a newer version of Java is installed, it is sometimes troublesome changing the default Java version to be used by R (or RStudio) to a newer one. You can see which version is used in an R session when loading the `loadeR` package (`library('loadeR')` gives a message with the Java version). If the old version (1.6) is loaded by default, try
+`~$ sudo R CMD javareconf` (from the terminal) 
+and 
+`install.packages('rJava', type='source')` (from R)
 
 Some links with further information follow: 
 
