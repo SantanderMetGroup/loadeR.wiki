@@ -262,7 +262,7 @@ temporalPlot(Madrid, Donostia, xyplot.custom = list(ylab = "Tasmax ºC"))
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2.1.png)
 
-We could also use `spatialPlot` to visualize the climatological mean:
+We could also use `spatialPlot` to visualize the climatological mean (here we use `example3`):
 ```r
 spatialPlot(climatology(example3), backdrop.theme = "countries", colorkey = T)
 ```
