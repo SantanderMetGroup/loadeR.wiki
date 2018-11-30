@@ -260,7 +260,7 @@ Function `temporalPlot` from package `visualizeR` plots as much time series as w
 library(visualizeR)
 temporalPlot(Madrid, Donostia, xyplot.custom = list(ylab = "Tasmax ºC"))
 ```
-![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2.png)
+![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2.1.png)
 
 ```r
 library(visualizeR)
