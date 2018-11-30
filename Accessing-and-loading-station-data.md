@@ -245,18 +245,20 @@ str(example4)
 
 The same behaviour can be expected with the time definition of the query. For instance, when `season` and/or `years` are left to their default value NULL, all months and/or years within the dataset will be returned.
 
-### Plotting example
+### Visualization examples
 
-The next example plots the time series retrieved in the [example 1](https://github.com/SantanderMetGroup/loadeR/wiki/Accessing-Station-Data#loading-station-data-from-station-codes). Note that time is defined by lower and upper time bounds, rather than one single verification date:
+Next we use function `subsetGrid` from package `transformeR` to extract each station in `example1`. As a result, we obtain two station data objects, `Madrid` and `Donostia` (San Sebastian):   
 
 ```r
-time <- as.POSIXlt(example1$Dates$start)
-#First station
-plot(time, example1$Data[,1],, ty = 'l', col = "blue", xlab = "time", ylab = "T (ºC)")
-#Second station
-lines(time, example1$Data[,2], ty = 'l', col = "red")
-legend("bottomright", c("San Sebastian", "Madrid"), col = c("blue", "red"), lty = 1)
-title("Tmax - JJA (1981-2000)")
+library(transformeR)
+Madrid <- subsetGrid(example1, station.id = "003946")
+Donostia <- subsetGrid(example1, station.id = "000234")
+```
+Function `temporalPlot` from package `visualizeR` plots as much time series as we want (in this case 2) in a single graph:
+
+```r
+library(visualizeR)
+temporalPlot(Madrid, Donostia, xyplot.custom = list(ylab = "Tasmax ºC"))
 ```
 ![](http://meteo.unican.es/work/loadeR/wiki/figs/Observations2.png)
 
