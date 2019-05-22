@@ -5,7 +5,7 @@ In this worked example we will use the same local dataset as that used in sectio
 download.file("http://meteo.unican.es/work/loadeR/data/Iberia_NCEP.tar.gz", 
               destfile = "mydirectory/Iberia_NCEP.tar.gz")
 # Extract files from the tar.gz file
-untar("mydirectory/NCEP_Iberia.tar.gz", exdir = "mydirectory")
+untar("mydirectory/Iberia_NCEP.tar.gz", exdir = "mydirectory")
 
 ```
 
