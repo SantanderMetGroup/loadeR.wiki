@@ -29,85 +29,100 @@ di <- dataInventory(ncep.local)
 ## [2016-02-17 20:02:40] Retrieving info for 'pr' (0 vars remaining)
 ## [2016-02-17 20:02:40] Done.
 
-#e.g. precipitation
-str(di$pr)
+# e.g. temperature
+str(di$`2T`)
 
 ## List of 4
-##  $ Description: chr "Total Precipitation (DM)"
-##  $ DataType   : chr "float"
-##  $ Units      : chr "m"
-##  $ Dimensions :List of 3
-##   ..$ time:List of 4
-##   .. ..$ Type      : chr "Time"
-##   .. ..$ TimeStep  : chr "1.0 days"
-##   .. ..$ Units     : chr "days since 1950-01-01 00:00:00"
-##   .. ..$ Date_range: chr "1961-01-01T00:00:00Z - 2010-12-31T00:00:00Z"
-##   ..$ lat :List of 3
-##   .. ..$ Type  : chr "Lat"
-##   .. ..$ Units : chr "degrees north"
-##   .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
-##   ..$ lon :List of 3
-##   .. ..$ Type  : chr "Lon"
-##   .. ..$ Units : chr "degrees east"
-##   .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
-```
+## $ Description: chr "2m Temperature"
+## $ DataType   : chr "float"
+## $ Units      : chr "K"
+## $ Dimensions :List of 4
+##  ..$ time :List of 4
+##  .. ..$ Type      : chr "Time"
+##  .. ..$ TimeStep  : chr "1.0 days"
+##  .. ..$ Units     : chr "days since 1950-01-01 00:00:00"
+##  .. ..$ Date_range: chr "1961-01-01T00:00:00Z - 2010-12-31T00:00:00Z"
+##  ..$ level:List of 3
+##  .. ..$ Type  : chr "Height"
+##  .. ..$ Units : chr "m"
+##  .. ..$ Values: num 2
+##  ..$ lat  :List of 3
+##  .. ..$ Type  : chr "Lat"
+##  .. ..$ Units : chr "degrees north"
+##  .. ..$ Values: num [1:6] 35 37.5 40 42.5 45 47.5
+##  ..$ lon  :List of 3
+##  .. ..$ Type  : chr "Lon"
+##  .. ..$ Units : chr "degrees east"
+##  .. ..$ Values: num [1:9] -15 -12.5 -10 -7.5 -5 -2.5 0 2.5 5
 
-The corresponding variable name of the total precipitation is "pr" and the units are meters. We can load this data with `loadGridData`as follows:
+The corresponding variable name of 2m air temperature is "2T" and the units are Kelvin. We can load this data with `loadGridData`as follows:
 
 ```r
-pr <- loadGridData(ncep.local, 
-                  var = "pr",
-                  lonLim = c(-12, 5), 
-                  latLim= c(35,45), 
-                  season= 6:8, 
-                  years = 1981:2000)
+tas <- loadGridData(ncep.local, 
+                    var = "2T",
+                    lonLim = c(-12, 5), 
+                    latLim= c(35,45), 
+                    season= 6:8, 
+                    years = 1981:2000)
 
-## [2016-02-17 20:02:40] Defining geo-location parameters
-## [2016-02-17 20:02:40] Defining time selection parameters
-## [2016-02-17 20:02:40] Retrieving data subset ...
-## [2016-02-17 20:02:41] Done
+## [2019-05-22 09:37:23] Defining geo-location parameters
+## [2019-05-22 09:37:23] Defining time selection parameters
+## [2019-05-22 09:37:23] Retrieving data subset ...
+## [2019-05-22 09:37:23] Done
 ```
 
 ### Data loading with the dictionary file (harmonization)
 
-The dictionary file is the tool used in `loadeR` to harmonize the variables according to its vocabulary:
+The dictionary file is the tool used in `loadeR` to harmonize the variables according to the `climate4R` vocabulary:
 
 ```r
 C4R.vocabulary()
 
-##    identifier                           standard_name           units
-## 1        hurs               2-meter relative humidity               %
-## 2     hursmax       maximum 2-meter relative humidity               %
-## 3     hursmin       minimum 2-meter relative humidity               %
-## 4         hus                       specific humidity         kg.kg-1
-## 5        huss               2-meter specific humidity         kg.kg-1
-## 6          ps           air pressure at surface level              Pa
-## 7         psl               air pressure at sea level              Pa
-## 8        rlds  surface downwelling longwave radiation           W.m-2
-## 9        rlut              toa outgoing longwave flux           W.m-2
-## 10       rsds surface downwelling shortwave radiation           W.m-2
-## 11         ta                         air temperature degrees Celsius
-## 12        tas                 2-meter air temperature degrees Celsius
-## 13     tasmax             maximum 2-m air temperature degrees Celsius
-## 14     tasmin             minimum 2-m air temperature degrees Celsius
-## 15       tdps            2-meter dewpoint temperature degrees Celsius
-## 16         tp              total precipitation amount              mm
-## 17         ua                           eastward wind           m.s-1
-## 18        uas              eastward near-surface wind           m.s-1
-## 19         va                          northward wind           m.s-1
-## 20        vas             northward near-surface wind           m.s-1
-## 21        wss                 near-surface wind speed           m.s-1
-## 22     wssmax         maximum near-surface wind speed           m.s-1
-## 23          z                            geopotential          m2.s-2
-## 24         zg                     geopotential height               m
-## 25         zs                    surface geopotential          m2.s-2
-## 26        zsg             surface geopotential height               m
+##    identifier                           standard_name   units
+## 1        hurs               2-meter relative humidity       %
+## 2     hursmax       maximum 2-meter relative humidity       %
+## 3     hursmin       minimum 2-meter relative humidity       %
+## 4         hus                       specific humidity kg.kg-1
+## 5        huss               2-meter specific humidity kg.kg-1
+## 6     hussmax       maximum 2-meter specific humidity kg.kg-1
+## 7     hussmin       minimum 2-meter specific humidity kg.kg-1
+## 8          lm                        land binary mask       1
+## 9        orog                        surface altitude       m
+## 10         ps           air pressure at surface level      Pa
+## 11        psl               air pressure at sea level      Pa
+## 12       rlds  surface downwelling longwave radiation   W.m-2
+## 13       rlut              toa outgoing longwave flux   W.m-2
+## 14       rlus  surface upwelling longwave flux in air   W.m-2
+## 15       rsus surface upwelling shortwave flux in air   W.m-2
+## 16       rsds surface downwelling shortwave radiation   W.m-2
+## 17      sftlf                      land area fraction       1
+## 18         ta                         air temperature    degC
+## 19        tas                 2-meter air temperature    degC
+## 20     tasmax             maximum 2-m air temperature    degC
+## 21     tasmin             minimum 2-m air temperature    degC
+## 22       tdps            2-meter dewpoint temperature    degC
+## 23         ts                     surface_temperature    degC
+## 24         pr              total precipitation amount      mm
+## 25        prr                   total rainfall amount      mm
+## 26       prsn                   total snowfall amount      mm
+## 27         ua                           eastward wind   m.s-1
+## 28        uas              eastward near-surface wind   m.s-1
+## 29         va                          northward wind   m.s-1
+## 30        vas             northward near-surface wind   m.s-1
+## 31        wss                 near-surface wind speed   m.s-1
+## 32     wssmax         maximum near-surface wind speed   m.s-1
+## 33        wsg                      wind speed of gust   m.s-1
+## 34     wsgmax              maximum wind speed of gust   m.s-1
+## 35          z                            geopotential  m2.s-2
+## 36         zg                     geopotential height       m
+## 37         zs                    surface geopotential  m2.s-2
+## 38        zgs             surface geopotential height       m
 ```
 
-It gives the nomenclature between the standard naming convention of the vocabulary and the dataset naming. In this worked example, the dictionary file can be accessed at the location where the tar.gz file has been extracted (NCEP_Iberia.dic).
+It matches the standard name given by the `climate4R` vocabulary and the native name in the dataset. In this example, the dictionary file (Iberia_NCEP.dic) is included in the tar.gz. The dictionary file is typically created by the user at their convenience.
 
 ```r
-dictionary <- "mydirectory/NCEP_Iberia/Iberia_NCEP.dic"
+dictionary <- "mydirectory/Iberia_NCEP/Iberia_NCEP.dic"
 ```
 ```r
 read.table(dictionary, header = TRUE, sep = ",")
@@ -118,74 +133,71 @@ read.table(dictionary, header = TRUE, sep = ",")
 ## 3         ta          T       24h                0               24     mean -273.15    1.0000000       0
 ## 4          z          Z       24h                0               24     mean    0.00    0.1020408       0
 ## 5        tas         2T       24h                0               24     mean -273.15    1.0000000       0
-## 6         tp         pr       24h                0               24      sum    0.00 1000.0000000       0
+## 6         pr         pr       24h                0               24      sum    0.00 1000.0000000       0
 ```
 
 #### Variable name
 
-When loading data with function `loadGridData`, the particular variables of each dataset are translated -and transformed if necessary- into the common vocabulary by means of a dictionary if the argument `dictionary = TRUE` is specified. The function will perform all the necessary transformations to return the standard variables, as defined in the vocabulary. Thus, by means of the dictionary we do not need to care about specific variable names into different datasets.
+When loading data with function `loadGridData`, the particular variables of each dataset are translated -and transformed if necessary- into the common vocabulary by means of a dictionary if the argument `dictionary = TRUE` is specified. The function will perform all the necessary transformations to return the standard variables, as defined in the vocabulary. Thus, by means of the dictionary users do not need to care about specific variable names and variables into the different datasets, as long as the identifier is compliant with the `climate4R` vocabulary.
 
 Next, we illustrate a simple example of the use of the dictionary file. 
 
-The standard variable name for the total precipitation is "pr".
+The standard variable name for 2-meter air temperature is "tas".
 
 ```r
-pr2 <- loadGridData(ncep.local, var = "pr", dictionary = TRUE)
+tas2 <- loadGridData(ncep.local, var = "tas", dictionary = TRUE)
 
-## [2016-02-17 20:02:41] Defining homogeneization parameters for variable "pr"
-## [2016-02-17 20:02:41] Defining geo-location parameters
-## [2016-02-17 20:02:41] Defining time selection parameters
-## [2016-02-17 20:02:41] Retrieving data subset ...
-## [2016-02-17 20:02:42] Done
+## [2019-05-22 09:57:34] Defining harmonization parameters for variable "tas"
+## [2019-05-22 09:57:34] Defining geo-location parameters
+## [2019-05-22 09:57:34] Defining time selection parameters
+## [2019-05-22 09:57:34] Retrieving data subset ...
+## [2019-05-22 09:57:35] Done
 ```
 
-The NCEP dataset uses the variable name "pr" for precipitation, thus, if we use the standard name "pr" to load the data without a dictionary, function `loadGridData` will return an error:
+The NCEP dataset uses the variable name "2T" for 2-meter air temperature. As a result, if we use the standard name "tas" to load the data without a dictionary, the function will return an error:
 
 ```r
-pr3 <- loadGridData(ncep.local, var = "pr", dictionary = FALSE)
+tas3 <- try(loadGridData(ncep.local, var = "tas", dictionary = FALSE))
 # Returns the error message:
-## Error in loadGridData("mydirectory/NCEP_Iberia/Iberia_NCEP.ncml",  : 
+## Error in loadGridData("mydirectory/Iberia_NCEP/Iberia_NCEP.ncml",  : 
 ##  Variable requested not found
-## Check 'dataInventory' output and/or dictionary 'identifier'.
+##  Check 'dataInventory' output and/or dictionary 'identifier'.
 ```
 
 #### Variable units
 
-Another useful operation maid by means of the dictionary is the unit transformation. Since the standard units for "pr" are millimeters, in this example, the dictionary also transforms meters into millimeters. This is done by the scaling factor that is set in the dictionary file (in this case 1000). We realize about the transformation comparing the structures of the objects created above: pr (without dictionary) and pr2 (with dictionary).
+Another useful feature of the dictionary is on-the-fly unit transformation. Since the standard units for "tas" are degrees Celsius, in this example, the dictionary also transforms Kelvin into degC. This is done by the offset parameter that is set in the dictionary file (in this case -273.15). 
+
+Note the differences in the attributes of objects `tas` and `tas2` regarding variable names and units:
 
 ```r
-str(pr[1:2])
+## str(tas$Variable)
 
 ## List of 2
-##  $ Variable:List of 2
-##   ..$ varName: chr "pr"
-##   ..$ level  : NULL
-##   ..- attr(*, "use_dictionary")= logi FALSE
-##   ..- attr(*, "description")= chr "Total Precipitation (DM)"
-##   ..- attr(*, "units")= chr "m"
-##   ..- attr(*, "longname")= chr "pr"
-##   ..- attr(*, "daily_agg_cellfun")= chr "none"
-##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
-##   ..- attr(*, "verification_time")= chr "none"
-##  $ Data    : num [1:1840, 1:5, 1:8] 0 0 0 0 0 ...
-##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
+##  $ varName: chr "2T"
+##  $ level  : num 2
+##  - attr(*, "use_dictionary")= logi FALSE
+##  - attr(*, "description")= chr "2m Temperature"
+##  - attr(*, "units")= chr "K"
+##  - attr(*, "longname")= chr "2T"
+##  - attr(*, "daily_agg_cellfun")= chr "none"
+##  - attr(*, "monthly_agg_cellfun")= chr "none"
+##  - attr(*, "verification_time")= chr "none"
 
-str(pr2[1:2])
+str(tas2$Variable)
 
 ## List of 2
-##  $ Variable:List of 2
-##   ..$ varName: chr "tp"
-##   ..$ level  : NULL
-##   ..- attr(*, "use_dictionary")= logi TRUE
-##   ..- attr(*, "description")= chr "Total Precipitation (DM)"
-##   ..- attr(*, "units")= chr "mm"
-##   ..- attr(*, "longname")= chr "total precipitation amount"
-##   ..- attr(*, "daily_agg_cellfun")= chr "none"
-##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
-##   ..- attr(*, "verification_time")= chr "none"
-##  $ Data    : num [1:18262, 1:6, 1:9] 0.2284 0 0 0 0.0308 ...
-##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
+##  $ varName: chr "tas"
+##  $ level  : num 2
+##  - attr(*, "use_dictionary")= logi TRUE
+##  - attr(*, "description")= chr "2m Temperature"
+##  - attr(*, "units")= chr "degC"
+##  - attr(*, "longname")= chr "2-meter air temperature"
+##  - attr(*, "daily_agg_cellfun")= chr "none"
+##  - attr(*, "monthly_agg_cellfun")= chr "none"
+##  - attr(*, "verification_time")= chr "none"
 ```
+
 ***
 NOTE: more advanced features for unit handling and conversion after data loading are available through the climate4R package [`convertR`](https://github.com/SantanderMetGroup/convertR)
 ***
@@ -216,30 +228,42 @@ Note that all the fields above need to be included in the dictionary file. Their
 ```r
 print(sessionInfo())
 
-## R version 3.2.3 (2015-12-10)
+## R version 3.6.0 (2019-04-26)
 ## Platform: x86_64-pc-linux-gnu (64-bit)
-## Running under: Ubuntu 14.04.3 LTS
-## 
+## Running under: Ubuntu 16.04.6 LTS
+
+## Matrix products: default
+## BLAS:   /usr/lib/libblas/libblas.so.3.6.0
+## LAPACK: /usr/lib/lapack/liblapack.so.3.6.0
+
+## Random number generation:
+##  RNG:     Mersenne-Twister 
+##  Normal:  Inversion 
+##  Sample:  Rounding 
+##  
 ## locale:
-##  [1] LC_CTYPE=en_US.UTF-8          LC_NUMERIC=C                 
-##  [3] LC_TIME=es_ES.UTF-8           LC_COLLATE=en_US.UTF-8       
-##  [5] LC_MONETARY=es_ES.UTF-8       LC_MESSAGES=en_US.UTF-8      
-##  [7] LC_PAPER=es_ES.UTF-8          LC_NAME=es_ES.UTF-8          
-##  [9] LC_ADDRESS=es_ES.UTF-8        LC_TELEPHONE=es_ES.UTF-8     
-## [11] LC_MEASUREMENT=es_ES.UTF-8    LC_IDENTIFICATION=es_ES.UTF-8
+##  [1] LC_CTYPE=es_ES.UTF-8          LC_NUMERIC=C                  LC_TIME=es_ES.UTF-8          
+##  [4] LC_COLLATE=es_ES.UTF-8        LC_MONETARY=es_ES.UTF-8       LC_MESSAGES=es_ES.UTF-8      
+##  [7] LC_PAPER=es_ES.UTF-8          LC_NAME=es_ES.UTF-8           LC_ADDRESS=es_ES.UTF-8       
+## [10] LC_TELEPHONE=es_ES.UTF-8      LC_MEASUREMENT=es_ES.UTF-8    LC_IDENTIFICATION=es_ES.UTF-8
 ## 
 ## attached base packages:
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-## [1] loadeR_0.2-0      loadeR.java_1.1-0 rJava_0.9-8      
+## [1] visualizeR_1.3.2  transformeR_1.4.8 loadeR_1.4.12     loadeR.java_1.1.1 rJava_0.9-11     
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] lattice_0.20-31 digest_0.6.8    bitops_1.0-6    grid_3.2.3     
-##  [5] formatR_1.2     magrittr_1.5    spam_1.3-0      evaluate_0.7   
-##  [9] stringi_0.4-1   sp_1.1-0        akima_0.5-12    rmarkdown_0.6.1
-## [13] tools_3.2.3     stringr_1.0.0   RCurl_1.95-4.7  maps_3.0.2     
-## [17] fields_8.3-6    yaml_2.1.13     abind_1.4-3     htmltools_0.2.6
-## [21] knitr_1.10.5
+##  [1] Rcpp_1.0.1              compiler_3.6.0          RColorBrewer_1.1-2      bitops_1.0-6           
+##  [5] tools_3.6.0             boot_1.3-20             dotCall64_1.0-0         vioplot_0.3.0          
+##  [9] lattice_0.20-38         Matrix_1.2-17           parallel_3.6.0          spam_2.2-2             
+## [13] akima_0.6-2             padr_0.4.2              raster_2.9-5            mapplots_1.5.1         
+## [17] fields_9.8-1            maps_3.3.0              grid_3.6.0              data.table_1.12.2      
+## [21] dtw_1.20-1              pbapply_1.4-0           tcltk_3.6.0             sm_2.2-5.6             
+## [25] SpecsVerification_0.5-2 sp_1.3-1                latticeExtra_0.6-28     magrittr_1.5           
+## [29] scales_1.0.0            codetools_0.2-16        CircStats_0.2-6         MASS_7.3-51.1          
+## [33] abind_1.4-5             colorspace_1.4-1        proxy_0.4-23            munsell_0.5.0          
+## [37] RCurl_1.95-4.12         verification_1.42       easyVerification_0.4.4  RcppEigen_0.3.3.5.0    
+## [41] zoo_1.8-5              
 
 ```
