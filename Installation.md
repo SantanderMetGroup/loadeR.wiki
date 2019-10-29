@@ -35,12 +35,21 @@ After this, it is necessary to run `R CMD javareconf` from a terminal to update 
 
 This issue is discussed in more detail at the [http://r.789695.n4.nabble.com/rjava-JDK-not-found-td889163.html R-help forum]. 
 
+
 ### Specific help for Linux Systems
 On linux systems, some [issues](https://github.com/SantanderMetGroup/loadeR/issues/27#issuecomment-314771479) after java upgrade have been reported. Reboot may be required after java version upgrades.
 A useful thread for Debian and similar distributions (Ubuntu...) related to the configuration of Java is given [here](http://askubuntu.com/questions/98319/correct-installation-and-configuration-of-openjdk-and-r).
 Help on `rJava` package installation is given [here](http://stackoverflow.com/questions/2170043/r-apt-get-install-r-cran-foo-vs-install-packagesfoo/2170103#2170103)
 
-As a general rule, it is highly recommended to install `rJava` from the terminal, for instance using apt-get install or similar.
+As a general rule, it is highly recommended to install `rJava` from the terminal, for instance using `apt install` or similar.
+
+#### JNI.h not found when running R CMD javareconf
+
+This error usually arises if the java development kit is not installed. In Ubuntu:
+```
+~$ sudo apt install openjdk-X-jdk
+```
+(X corresponds to the version in use)
 
 ##### Error in finding the `libjvm.so`
 
