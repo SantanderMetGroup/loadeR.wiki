@@ -38,6 +38,8 @@ head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/stations.txt"), sep = ",", 
 ### variables.txt
 This file contains the information regarding the variables contained in the dataset, including their identification ID (`variable_id`), variable name (`longname`), units of measure (`unit`), the code used to identify missing data (`missing_code`) and other info that can be optionally included (e.g. `type`).
 
+___NOTE___: The use of special characters in 'variable_id' codes is discouraged
+
 ```r
 head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/variables.txt"), sep = ",", header = TRUE))
 
