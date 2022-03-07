@@ -36,7 +36,7 @@ head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/stations.txt"), sep = ",", 
 ## 6     000017,     UCCLE,  4.366400, 50.800000,      100,  ECA&D
 ```
 ### variables.txt
-This file contains the information regarding the variables contained in the dataset, including their identification (`variable`), description (`name`), units of measure (`unit`), the code used to identify missing data (`missing_code`) and other info that can be optionally included (e.g. `type`).
+This file contains the information regarding the variables contained in the dataset, including their identification ID (`variable_id`), variable name (`longname`), units of measure (`unit`), the code used to identify missing data (`missing_code`) and other info that can be optionally included (e.g. `type`).
 
 ```r
 head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/variables.txt"), sep = ",", header = TRUE))
