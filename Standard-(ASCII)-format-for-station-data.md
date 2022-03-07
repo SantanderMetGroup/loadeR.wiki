@@ -41,7 +41,7 @@ This file contains the information regarding the variables contained in the data
 ```r
 head(read.table(paste0(valuefiles, "/VALUE_ECA_86_v2/variables.txt"), sep = ",", header = TRUE))
 
-##   variable_id,                                        name, unit, missing_code,        type
+##   variable_id,                                    longname, unit, missing_code,        type
 ## 1      precip, Total_precipitation_accumulated_in_24_hours,   mm,          NaN, observation
 ## 2       tmean,                   Daily_maximum_temperature, degC,          NaN, observation
 ## 3        tmin,                   Daily_minimum_temperature, degC,          NaN, observation
